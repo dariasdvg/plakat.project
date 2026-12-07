@@ -1,305 +1,231 @@
-/* Общие стили */
-* {
-  box-sizing: border-box;
+:root {
+  --pink: #ff3d8b;
+  --green: #05dc00;
+  --blue: #318ee5;
+  --gap: 4px;
 }
 
 body {
-  margin: 0;
-  background-color: #090909;
-  color: white;
+  background: #000;
+  color: #fff;
   font-family: Arial, sans-serif;
 }
-
-p,
-figure {
-  margin: 0;
-}
-
-.poster {
+main {
   max-width: 1920px;
-  margin: 0 auto;
+  margin-inline: auto;
 }
-
-.hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Бегущие строки */
-.marquee {
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
-  padding: 0.26em 0;
-  background-color: #f84694;
-  font-size: clamp(17px, 4.8vw, 92px);
-  line-height: 1;
-  animation: stripe_colors 16s linear infinite;
-}
-
-.marquee_track {
-  display: flex;
-  width: max-content;
-  animation: scroll_text 18s linear infinite;
-}
-
-.marquee_track p {
-  padding-right: 0.55em;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.marquee_reverse .marquee_track {
-  animation-direction: reverse;
+/* Картинка первого экрана задаёт размер для цветных слоёв. */
+.hero {
+  position: relative;
+}
+.hero img,
+.portrait img {
+  width: 100%;
+  height: auto;
+}
+.pixel-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pixel--green {
+  fill: var(--green);
+}
+.pixel--pink {
+  fill: var(--pink);
+}
+.pixel--blue {
+  fill: var(--blue);
 }
 
-.marquee_credits {
-  font-size: clamp(15px, 3.8vw, 74px);
+/* По две одинаковые группы для бесшовного цикла. */
+.ticker {
+  overflow: hidden;
+  background: var(--pink);
+}
+.ticker__track,
+.ticker__group,
+.arrows__track,
+.arrows__group {
+  display: flex;
+  width: max-content;
+}
+.ticker__group {
+  min-width: min(100vw, 1920px);
+}
+.ticker__group span {
+  flex: 1;
+  padding: 0.18em 0.45em;
+  font-size: clamp(24px, 5vw, 96px);
+  white-space: nowrap;
 }
 
-.marquee_credits .marquee_track {
-  animation-duration: 24s;
-}
-
-@keyframes scroll_text {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes stripe_colors {
-  0%,
-  19%,
-  100% {
-    background-color: #f84694;
-  }
-  30%,
-  49% {
-    background-color: #155da8;
-  }
-  60%,
-  79% {
-    background-color: #127514;
-  }
-}
-
-/* Фотосетка и лупа */
-.mosaic {
+/* Широкая чёрная плитка занимает две колонки. */
+.photo-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  aspect-ratio: 100 / 46;
+  gap: var(--gap);
 }
-
-.tile img,
-.feature_photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.search {
+.search-panel {
   grid-column: span 2;
-  padding: 1.2%;
-  color: #f84694;
-}
-
-.lens {
+  aspect-ratio: 960 / 443;
   position: relative;
-  display: block;
-  width: 17%;
-  aspect-ratio: 1;
-  border: clamp(2px, 0.75vw, 14px) solid currentColor;
-  border-radius: 50%;
+  overflow: hidden;
 }
-
-.lens::after {
-  content: "";
+.loupe {
   position: absolute;
-  top: 84%;
-  left: 80%;
-  width: 72%;
-  height: clamp(2px, 0.75vw, 14px);
-  background-color: currentColor;
-  transform: rotate(45deg);
-  transform-origin: left center;
+  width: 21.51%;
+  top: 0;
+  left: 0;
 }
-
-.texture {
-  background-color: #318ce7;
-  background-image: radial-gradient(#0007 24%, transparent 25%);
-  background-size: 4px 4px;
-  animation: blue_tile 16s linear infinite;
-}
-
-.texture_green {
-  background-color: #22e821;
-  animation-name: green_tile;
-  animation-delay: -5s;
-}
-
-@keyframes blue_tile {
-  0%,
-  100% {
-    background-color: #318ce7;
-  }
-  40% {
-    background-color: #f84694;
-  }
-  75% {
-    background-color: #22e821;
-  }
-}
-
-@keyframes green_tile {
-  0%,
-  100% {
-    background-color: #22e821;
-  }
-  40% {
-    background-color: #318ce7;
-  }
-  75% {
-    background-color: #f84694;
-  }
-}
-
-/* Центральный коллаж и кружки */
-.feature {
-  display: grid;
-  grid-template-columns: 26% minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  aspect-ratio: 100 / 104;
-}
-
-.dots {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(12, 1fr);
-  align-items: center;
-}
-
-.dots span {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-color: #f84694;
-  animation: dot_colors 10s linear infinite;
-}
-
-.dots span:nth-child(5n) {
-  animation-delay: -3s;
-}
-
-.dots span:nth-child(7n) {
-  animation-delay: -6s;
-}
-
-.dots .empty {
-  visibility: hidden;
-}
-
-@keyframes dot_colors {
-  0%,
-  22%,
-  100% {
-    background-color: #f84694;
-  }
-  35%,
-  46% {
-    background-color: #22e821;
-  }
-  58%,
-  68% {
-    background-color: #318ce7;
-  }
-}
-
-/* Нижние карточки */
-.profile_row {
-  display: grid;
-  grid-template-columns: 26% minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  aspect-ratio: 100 / 27;
-}
-
-.profile_row_last {
-  grid-template-columns: minmax(0, 1fr) 37%;
-}
-
-.profile {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  background-color: white;
-  color: #101010;
-}
-
-.profile img {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  object-fit: cover;
-}
-
-.profile figcaption {
-  padding: 0.34em 0.55em;
-  font-size: clamp(12px, 3vw, 58px);
-  font-weight: bold;
-  line-height: 1.1;
-}
-
-.decoration img {
+.tile {
+  aspect-ratio: 1.07;
   display: block;
+  overflow: hidden;
+  min-width: 0;
+}
+.tile summary {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  list-style: none;
+  cursor: pointer;
+}
+.tile summary::-webkit-details-marker {
+  display: none;
+}
+.tile summary:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -4px;
+  z-index: 1;
+}
+.tile img {
+  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
-/* На узком экране у фотосетки две колонки */
-@media (max-width: 760px) {
-  .mosaic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 19vw repeat(3, 46.5vw);
-    aspect-ratio: auto;
-  }
-
-  .search {
-    display: flex;
-    align-items: center;
-    padding: 0 5%;
-  }
-
-  .lens {
-    width: 15%;
-  }
-
-  .feature {
-    grid-template-columns: 27% minmax(0, 1fr);
-    aspect-ratio: 100 / 108;
-  }
-
-  .profile_row {
-    grid-template-columns: 35% minmax(0, 1fr);
-    aspect-ratio: 100 / 32;
-  }
-
-  .profile_row_last {
-    grid-template-columns: minmax(0, 1fr) 42%;
-  }
-
-  .decoration img {
-    object-fit: contain;
-  }
+.tile__noise {
+  z-index: 1;
+}
+.tile img {
+  pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee,
-  .marquee_track,
-  .texture,
-  .dots span {
-    animation: none;
-  }
+/* Арт портрета и прозрачный спрайт занимают одну область. */
+.portrait-row {
+  display: grid;
+  grid-template-columns: 27fr 73fr;
+  gap: var(--gap);
+}
+.circles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+}
+.circle {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pink);
+}
+.portrait {
+  position: relative;
+}
+.portrait__sprite {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.profile-row {
+  display: grid;
+  gap: var(--gap);
+  align-items: stretch;
+}
+.profile-row--arrows {
+  grid-template-columns: 26fr 74fr;
+}
+.profile-row--icons {
+  grid-template-columns: 63fr 37fr;
+}
+.arrows {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+.arrows__line {
+  overflow: hidden;
+}
+.arrows__group img {
+  width: clamp(76px, 17vw, 285px);
+  margin-inline: 8px;
+}
+.arrows__line--right img {
+  transform: scaleX(-1);
+}
+.icons {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 438;
+  align-self: center;
+}
+.icon {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  display: block;
+  height: auto;
+  fill: #fff;
+}
+
+.profile-card {
+  min-width: 0;
+  container-type: inline-size;
+  background: #fff;
+  color: #000;
+}
+.profile-card img {
+  width: 100%;
+}
+.profile-card__text {
+  padding: 0.35em 0.55em 0.65em;
+  font-size: clamp(10px, 5cqw, 36px);
+}
+.profile-card h2 {
+  margin: 0;
+  font-size: 1.45em;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.profile-card__handle {
+  margin-top: 0.3em;
+  overflow-wrap: anywhere;
+}
+.icon--loupe {
+  --ink: var(--blue);
+}
+.icon--finger {
+  --ink: var(--pink);
+}
+.icon--cursor {
+  --ink: var(--green);
+}
+body {
+  font-family: "Inter", Arial, sans-serif;
 }

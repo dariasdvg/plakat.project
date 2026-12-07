@@ -1,127 +1,469 @@
-!doctype html>
+<!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HUMANCO · Найди своего человека</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HUMAN GO</title>
     <link rel="stylesheet" href="stylesheets/style.css" />
+    <style>
+      body {
+        font-family: "Inter", Arial, sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <main class="poster">
-      <header class="hero">
-        <img
-          src="assets/hero.jpg"
-          alt="HUMANCO · Найди своего человека"
-          width="1920"
-          height="950"
-        />
-      </header>
-
-      <!-- Две одинаковые группы текста нужны для бесшовного повтора. -->
-      <div class="marquee" aria-label="найди своего человека">
-        <div class="marquee_track" aria-hidden="true">
-          <p>
-            найди своего человека · найди своего человека · найди своего
-            человека ·
-          </p>
-          <p>
-            найди своего человека · найди своего человека · найди своего
-            человека ·
-          </p>
-        </div>
-      </div>
-
-      <section class="mosaic" aria-label="Фотосетка">
-        <div class="search" aria-hidden="true"><span class="lens"></span></div>
-        <div class="texture" aria-hidden="true"></div>
-        <div class="tile">
-          <img
-            src="assets/mosaic-top.jpg"
-            alt="Девушка с чёлкой на розовом фоне"
+    <main>
+      <section class="hero" aria-label="HUMAN GO">
+        <h1 class="visually-hidden">HUMAN GO</h1>
+        <img src="images/hero.png" width="1280" height="678" alt="" />
+        <svg
+          class="pixel-art"
+          viewBox="0 0 1280 678"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            class="pixel pixel--green"
+            d="M24 248h28v38H24zM118 248h29v38H118zM52 286h66v30H52zM24 316h28v38H24zM118 316h29v38H118zM1021 398h38v28H1021zM1022 426h37v1H1022zM1059 427h29v28H1059z"
           />
-        </div>
-        <div class="texture" aria-hidden="true"></div>
-        <div class="tile">
-          <img
-            src="assets/mosaic-left.jpg"
-            alt="Улыбающаяся девушка на зелёном фоне"
+          <path
+            class="pixel pixel--pink"
+            d="M1162 28h66v32H1162zM997 29h62v32H997zM1059 61h28v1H1059zM1136 60h27v38H1136zM1228 60h27v38H1228zM968 61h28v38H968zM1059 62h29v37H1059z"
           />
-        </div>
-        <div class="tile">
-          <img src="assets/mosaic-right.jpg" alt="Портрет на розовом фоне" />
-        </div>
-        <div class="texture texture_green" aria-hidden="true"></div>
+          <path
+            class="pixel pixel--blue"
+            d="M1228 531h27v1H1228zM1136 531h27v38H1136zM1227 532h28v37H1227zM1162 569h65v1H1162zM1162 570h66v32H1162z"
+          />
+        </svg>
       </section>
-
-      <div class="marquee marquee_reverse" aria-label="найди своего человека">
-        <div class="marquee_track" aria-hidden="true">
-          <p>
-            найди своего человека · найди своего человека · найди своего
-            человека ·
-          </p>
-          <p>
-            найди своего человека · найди своего человека · найди своего
-            человека ·
-          </p>
-        </div>
-      </div>
-
-      <section class="feature" aria-label="Центральный коллаж">
-        <!-- Каждая строка ниже соответствует одному ряду из трёх клеток. -->
-        <div class="dots" aria-hidden="true">
-          <span></span> <span class="empty"></span> <span></span> <span></span>
-          <span></span> <span></span> <span class="empty"></span> <span></span>
-          <span></span> <span></span> <span></span> <span></span>
-          <span class="empty"></span> <span></span> <span></span> <span></span>
-          <span></span> <span></span> <span></span> <span></span>
-          <span class="empty"></span> <span></span> <span></span> <span></span>
-          <span></span> <span class="empty"></span> <span></span>
-          <span class="empty"></span> <span></span> <span></span>
-          <span class="empty"></span> <span></span> <span></span> <span></span>
-          <span></span> <span></span>
-        </div>
-        <div class="feature_photo">
-          <img
-            src="assets/feature.jpg"
-            alt="Коллаж из разноцветных фрагментов портрета"
-          />
-        </div>
-      </section>
-
-      <section class="profiles" aria-label="Профили">
-        <div class="profile_row">
-          <figure class="profile">
-            <img src="assets/lina.jpg" alt="" />
-            <figcaption>Lina Ostin</figcaption>
-          </figure>
-          <div class="decoration">
-            <img src="assets/arrows.jpg" alt="" />
+      <div class="ticker">
+        <p class="visually-hidden">найди своего человека</p>
+        <div class="ticker__track" aria-hidden="true">
+          <div class="ticker__group">
+            <span>найди своего человека</span><span>найди своего человека</span>
+          </div>
+          <div class="ticker__group">
+            <span>найди своего человека</span><span>найди своего человека</span>
           </div>
         </div>
-        <div class="profile_row profile_row_last">
-          <div class="decoration">
-            <img src="assets/symbols.jpg" alt="" />
+      </div>
+      <section class="photo-grid" aria-label="Поиск человека">
+        <div class="search-panel" aria-hidden="true">
+          <img class="loupe" src="images/loupe.png" alt="" />
+        </div>
+        <details class="tile">
+          <summary aria-label="Открыть или закрыть портрет 1">
+            <img class="tile__portrait" src="images/tile-01.png" alt="" />
+            <img class="tile__noise" src="images/noise.png" alt="" />
+          </summary>
+        </details>
+        <details class="tile">
+          <summary aria-label="Открыть или закрыть портрет 2">
+            <img class="tile__portrait" src="images/tile-02.png" alt="" />
+            <img class="tile__noise" src="images/noise-pink.png" alt="" />
+          </summary>
+        </details>
+        <details class="tile">
+          <summary aria-label="Открыть или закрыть портрет 3">
+            <img class="tile__portrait" src="images/tile-03.png" alt="" />
+            <img class="tile__noise" src="images/noise.png" alt="" />
+          </summary>
+        </details>
+        <details class="tile">
+          <summary aria-label="Открыть или закрыть портрет 4">
+            <img class="tile__portrait" src="images/tile-04.png" alt="" />
+            <img class="tile__noise" src="images/noise-green.png" alt="" />
+          </summary>
+        </details>
+        <details class="tile">
+          <summary aria-label="Открыть или закрыть портрет 5">
+            <img class="tile__portrait" src="images/tile-05.png" alt="" />
+            <img class="tile__noise" src="images/noise-pink.png" alt="" />
+          </summary>
+        </details>
+        <details class="tile">
+          <summary aria-label="Открыть или закрыть портрет 6">
+            <img class="tile__portrait" src="images/tile-06.png" alt="" />
+            <img class="tile__noise" src="images/noise-green.png" alt="" />
+          </summary>
+        </details>
+      </section>
+      <div class="ticker">
+        <p class="visually-hidden">найди своего человека</p>
+        <div class="ticker__track" aria-hidden="true">
+          <div class="ticker__group">
+            <span>найди своего человека</span><span>найди своего человека</span>
           </div>
-          <figure class="profile">
-            <img src="assets/angelica.jpg" alt="" />
-            <figcaption>Angelica Calvados</figcaption>
-          </figure>
+          <div class="ticker__group">
+            <span>найди своего человека</span><span>найди своего человека</span>
+          </div>
+        </div>
+      </div>
+      <section class="portrait-row" aria-label="Портрет и характеристики">
+        <div class="circles" aria-hidden="true">
+          <span class="circle"></span> <span></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+        </div>
+        <figure class="portrait">
+          <img
+            src="images/portrait.png"
+            width="705"
+            height="1000"
+            alt="Коллаж из частей портрета. Вкусно кормит, любит гулять, свободен."
+          />
+          <span class="portrait__sprite" aria-hidden="true"></span>
+        </figure>
+      </section>
+      <section class="profile-row profile-row--arrows" aria-label="Лина Остин">
+        <article class="profile-card profile-card--lina">
+          <img src="images/lina-portrait.png" alt="" />
+          <div class="profile-card__text">
+            <h2>Lina Ostin</h2>
+            <p class="profile-card__handle">@lina_os.com</p>
+          </div>
+        </article>
+        <div class="arrows" aria-hidden="true">
+          <div class="arrows__line arrows__line--left">
+            <div class="arrows__track">
+              <div class="arrows__group">
+                <img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                /><img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                />
+              </div>
+              <div class="arrows__group">
+                <img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                /><img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="arrows__line arrows__line--right">
+            <div class="arrows__track">
+              <div class="arrows__group">
+                <img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                /><img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                />
+              </div>
+              <div class="arrows__group">
+                <img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                /><img src="images/arrow.png" alt="" /><img
+                  src="images/arrow.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-
-      <footer
-        class="marquee marquee_credits"
-        aria-label="Автор: Имя Фамилия · Кураторы: Имя Фамилия"
+      <section
+        class="profile-row profile-row--icons"
+        aria-label="Анжелика Кальвадос"
       >
-        <div class="marquee_track" aria-hidden="true">
-          <p>
-            Автор: Имя Фамилия · Кураторы: Имя Фамилия · Автор: Имя Фамилия ·
-            Кураторы: Имя Фамилия · Автор: Имя Фамилия · Кураторы: Имя Фамилия ·
+        <div class="icons" aria-hidden="true">
+          <svg
+            class="icon icon--loupe"
+            style="--x: 50.4%; --y: 1.37%; --w: 10.5%"
+            viewBox="0 0 105 82"
+            aria-hidden="true"
+          >
+            <path
+              d="M94 7h1v1H94zM92 8h5v1H92zM90 9h7v1H90zM88 10h10v1H88zM87 11h10v1H87zM85 12h12v1H85zM31 13h15v1H31zM84 13h12v1H84zM28 14h21v1H28zM82 14h12v1H82zM25 15h27v1H25zM80 15h13v1H80zM23 16h31v1H23zM79 16h12v1H79zM22 17h33v1H22zM77 17h12v1H77zM20 18h37v1H20zM76 18h12v1H76zM19 19h39v1H19zM74 19h12v1H74zM18 20h19v1H18zM40 20h19v1H40zM72 20h12v1H72zM17 21h15v1H17zM45 21h15v1H45zM71 21h12v1H71zM16 22h13v1H16zM48 22h13v1H48zM69 22h12v1H69zM15 23h12v1H15zM50 23h12v1H50zM67 23h13v1H67zM14 24h11v1H14zM52 24h11v1H52zM66 24h12v1H66zM13 25h11v1H13zM53 25h23v1H53zM13 26h10v1H13zM54 26h21v1H54zM12 27h10v1H12zM55 27h18v1H55zM11 28h10v1H11zM56 28h16v1H56zM11 29h9v1H11zM57 29h13v1H57zM58 30h10v1H58zM10 30h9v2H10zM58 31h9v1H58zM59 32h9v1H59zM9 32h9v2H9zM60 33h8v2H60zM9 34h8v1H9zM8 35h9v1H8zM60 35h9v1H60zM61 36h8v3H61zM8 36h8v4H8zM61 39h9v1H61zM8 40h7v1H8zM7 41h8v6H7zM62 40h8v8H62zM8 47h8v4H8zM61 48h8v4H61zM8 51h9v1H8zM60 52h9v1H60zM9 52h8v2H9zM60 53h8v1H60zM9 54h9v1H9zM59 54h9v1H59zM10 55h8v1H10zM59 55h8v1H59zM10 56h9v1H10zM58 56h9v1H58zM57 57h10v1H57zM11 57h9v2H11zM57 58h9v1H57zM12 59h9v1H12zM56 59h10v1H56zM12 60h10v1H12zM55 60h10v1H55zM13 61h10v1H13zM54 61h10v1H54zM14 62h11v1H14zM52 62h12v1H52zM14 63h12v1H14zM51 63h12v1H51zM15 64h13v1H15zM49 64h13v1H49zM16 65h14v1H16zM47 65h14v1H47zM17 66h16v1H17zM44 66h16v1H44zM18 67h41v1H18zM20 68h38v1H20zM21 69h35v1H21zM22 70h33v1H22zM24 71h29v1H24zM26 72h25v1H26zM29 73h19v1H29zM33 74h11v1H33z"
+            />
+          </svg>
+          <svg
+            class="icon icon--loupe"
+            style="--x: 3.9%; --y: 4.34%; --w: 9.8%"
+            viewBox="0 0 98 91"
+            aria-hidden="true"
+          >
+            <path
+              d="M85 7h4v1H85zM84 8h6v1H84zM83 9h7v1H83zM82 10h8v1H82zM81 11h9v1H81zM80 12h9v1H80zM78 13h10v1H78zM77 14h10v1H77zM76 15h10v1H76zM75 16h10v1H75zM74 17h10v1H74zM73 18h10v1H73zM72 19h9v1H72zM71 20h9v1H71zM33 21h10v1H33zM69 21h10v1H69zM29 22h19v1H29zM68 22h10v1H68zM26 23h24v1H26zM67 23h10v1H67zM24 24h29v1H24zM66 24h10v1H66zM22 25h32v1H22zM65 25h10v1H65zM21 26h35v1H21zM64 26h10v1H64zM19 27h38v1H19zM63 27h10v1H63zM18 28h40v1H18zM62 28h9v1H62zM17 29h16v1H17zM43 29h17v1H43zM61 29h9v1H61zM16 30h14v1H16zM46 30h23v1H46zM15 31h13v1H15zM49 31h19v1H49zM14 32h12v1H14zM50 32h17v1H50zM13 33h11v1H13zM52 33h14v1H52zM13 34h10v1H13zM53 34h12v1H53zM12 35h10v1H12zM54 35h10v1H54zM11 36h10v1H11zM55 36h10v1H55zM11 37h9v1H11zM56 37h10v1H56zM57 38h9v1H57zM10 38h9v2H10zM58 39h9v2H58zM9 40h9v2H9zM59 41h8v1H59zM9 42h8v1H9zM59 42h9v1H59zM8 43h9v1H8zM60 43h8v2H60zM8 44h8v3H8zM7 47h8v11H7zM61 45h8v14H61zM60 59h9v1H60zM8 58h8v3H8zM60 60h8v2H60zM8 61h9v1H8zM9 62h8v1H9zM59 62h9v1H59zM9 63h9v1H9zM59 63h8v1H59zM10 64h8v1H10zM58 64h9v1H58zM10 65h9v1H10zM57 65h10v1H57zM10 66h10v1H10zM57 66h9v1H57zM11 67h10v1H11zM56 67h10v1H56zM12 68h9v1H12zM55 68h10v1H55zM12 69h10v1H12zM54 69h10v1H54zM13 70h11v1H13zM53 70h11v1H53zM14 71h11v1H14zM51 71h12v1H51zM14 72h13v1H14zM50 72h12v1H50zM15 73h14v1H15zM48 73h13v1H48zM16 74h15v1H16zM45 74h15v1H45zM17 75h19v1H17zM40 75h19v1H40zM19 76h39v1H19zM20 77h37v1H20zM21 78h34v1H21zM23 79h30v1H23zM25 80h27v1H25zM27 81h22v1H27zM30 82h16v1H30zM38 83h1v1H38z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 29.5%; --y: 5.02%; --w: 7.4%"
+            viewBox="0 0 74 96"
+            aria-hidden="true"
+          >
+            <path
+              d="M53 7h2v1H53zM48 8h3v1H48zM52 8h4v1H52zM47 9h10v1H47zM46 10h5v1H46zM53 10h6v1H53zM45 11h5v1H45zM54 11h4v1H54zM45 12h4v1H45zM55 12h3v1H55zM44 13h5v1H44zM56 13h1v1H56zM43 14h5v1H43zM56 14h3v1H56zM42 15h5v1H42zM55 15h5v1H55zM42 16h4v1H42zM54 16h5v1H54zM41 17h5v1H41zM53 17h6v1H53zM40 18h5v1H40zM53 18h5v1H53zM39 19h5v1H39zM52 19h5v1H52zM39 20h4v1H39zM51 20h5v1H51zM38 21h5v1H38zM50 21h6v1H50zM17 22h2v1H17zM37 22h5v1H37zM50 22h5v1H50zM16 23h4v1H16zM36 23h5v1H36zM49 23h5v1H49zM15 24h6v1H15zM36 24h4v1H36zM48 24h5v1H48zM14 25h9v1H14zM35 25h5v1H35zM47 25h6v1H47zM13 26h11v1H13zM34 26h5v1H34zM47 26h5v1H47zM13 27h4v1H13zM19 27h6v1H19zM33 27h5v1H33zM46 27h7v1H46zM12 28h5v1H12zM21 28h4v1H21zM33 28h4v1H33zM45 28h9v1H45zM11 29h5v1H11zM22 29h2v1H22zM32 29h5v1H32zM44 29h12v1H44zM10 30h5v1H10zM23 30h1v1H23zM31 30h5v1H31zM44 30h5v1H44zM52 30h5v1H52zM22 31h3v1H22zM30 31h5v1H30zM43 31h5v1H43zM53 31h3v1H53zM10 31h4v2H10zM21 32h5v1H21zM30 32h4v1H30zM42 32h5v1H42zM54 32h2v2H54zM11 33h2v1H11zM22 33h3v1H22zM29 33h5v1H29zM41 33h6v1H41zM12 34h1v1H12zM23 34h1v1H23zM28 34h5v1H28zM41 34h5v1H41zM54 34h4v1H54zM11 35h3v1H11zM23 35h2v1H23zM27 35h5v1H27zM40 35h5v1H40zM53 35h6v1H53zM10 36h5v1H10zM23 36h3v1H23zM27 36h4v1H27zM39 36h5v1H39zM52 36h8v1H52zM11 37h3v1H11zM22 37h9v1H22zM38 37h6v1H38zM51 37h11v1H51zM12 38h1v1H12zM23 38h7v1H23zM38 38h5v1H38zM51 38h4v1H51zM56 38h7v1H56zM12 39h2v1H12zM24 39h5v1H24zM37 39h5v1H37zM50 39h4v1H50zM57 39h6v1H57zM24 40h4v1H24zM36 40h5v1H36zM49 40h5v1H49zM59 40h3v1H59zM11 40h4v2H11zM23 41h5v1H23zM35 41h6v1H35zM48 41h5v1H48zM60 41h1v1H60zM12 42h2v1H12zM22 42h5v1H22zM35 42h5v1H35zM48 42h4v1H48zM60 42h2v1H60zM13 43h1v1H13zM21 43h5v1H21zM34 43h5v1H34zM47 43h4v1H47zM59 43h4v1H59zM12 44h3v1H12zM22 44h3v1H22zM33 44h5v1H33zM46 44h5v1H46zM59 44h6v1H59zM12 45h4v1H12zM23 45h2v1H23zM34 45h4v1H34zM45 45h5v1H45zM58 45h8v1H58zM12 46h3v1H12zM35 46h2v1H35zM45 46h4v1H45zM57 46h9v1H57zM13 47h2v1H13zM44 47h4v1H44zM56 47h5v1H56zM63 47h2v1H63zM14 48h1v1H14zM43 48h5v1H43zM56 48h4v1H56zM64 48h1v1H64zM13 49h3v1H13zM43 49h4v1H43zM55 49h4v1H55zM63 49h3v1H63zM12 50h5v1H12zM44 50h2v1H44zM54 50h5v1H54zM62 50h5v1H62zM11 51h5v1H11zM53 51h5v1H53zM62 51h4v1H62zM11 52h4v1H11zM53 52h4v1H53zM64 52h1v1H64zM52 53h4v1H52zM64 53h2v1H64zM10 53h4v2H10zM51 54h5v1H51zM64 54h3v1H64zM12 55h1v1H12zM50 55h5v1H50zM63 55h4v1H63zM12 56h2v1H12zM50 56h4v1H50zM62 56h5v1H62zM11 57h4v1H11zM49 57h4v1H49zM61 57h5v1H61zM10 58h5v1H10zM50 58h3v1H50zM61 58h4v1H61zM9 59h5v1H9zM51 59h1v1H51zM60 59h4v1H60zM59 60h5v1H59zM9 60h4v2H9zM58 61h5v1H58zM10 62h2v1H10zM58 62h4v1H58zM11 63h1v1H11zM57 63h4v1H57zM10 64h3v1H10zM56 64h5v1H56zM9 65h5v1H9zM55 65h5v1H55zM8 66h5v1H8zM55 66h4v1H55zM8 67h4v1H8zM54 67h4v1H54zM7 68h6v1H7zM53 68h5v1H53zM8 69h6v1H8zM52 69h5v1H52zM10 70h6v1H10zM52 70h4v1H52zM11 71h6v1H11zM51 71h4v1H51zM12 72h6v1H12zM50 72h5v1H50zM14 73h6v1H14zM49 73h5v1H49zM15 74h6v1H15zM49 74h4v1H49zM16 75h6v1H16zM44 75h1v1H44zM48 75h4v1H48zM18 76h6v1H18zM43 76h9v1H43zM19 77h6v1H19zM42 77h9v1H42zM20 78h6v1H20zM41 78h5v1H41zM49 78h1v1H49zM22 79h6v1H22zM41 79h4v1H41zM23 80h6v1H23zM40 80h4v1H40zM24 81h6v1H24zM35 81h2v1H35zM39 81h5v1H39zM26 82h6v1H26zM34 82h9v1H34zM27 83h11v1H27zM39 83h3v1H39zM28 84h9v1H28zM40 84h1v1H40zM30 85h7v1H30zM31 86h5v1H31zM32 87h3v1H32z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 75.3%; --y: 5.25%; --w: 7.6%"
+            viewBox="0 0 76 91"
+            aria-hidden="true"
+          >
+            <path
+              d="M58 7h2v1H58zM63 7h2v1H63zM57 8h4v1H57zM62 8h4v1H62zM56 9h5v1H56zM62 9h5v1H62zM54 10h6v1H54zM63 10h5v1H63zM53 11h6v1H53zM64 11h4v1H64zM52 12h6v1H52zM64 12h3v1H64zM51 13h6v1H51zM65 13h1v1H65zM50 14h6v1H50zM65 14h2v1H65zM25 15h1v1H25zM49 15h5v1H49zM64 15h4v1H64zM24 16h3v1H24zM48 16h5v1H48zM63 16h5v1H63zM23 17h5v1H23zM47 17h5v1H47zM62 17h6v1H62zM22 18h7v1H22zM46 18h5v1H46zM61 18h6v1H61zM21 19h9v1H21zM45 19h5v1H45zM59 19h7v1H59zM19 20h6v1H19zM26 20h5v1H26zM44 20h5v1H44zM58 20h6v1H58zM18 21h6v1H18zM27 21h5v1H27zM43 21h5v1H43zM57 21h6v1H57zM17 22h6v1H17zM28 22h4v1H28zM42 22h5v1H42zM56 22h6v1H56zM16 23h6v1H16zM29 23h2v1H29zM41 23h5v1H41zM55 23h6v1H55zM16 24h5v1H16zM39 24h6v1H39zM54 24h6v1H54zM17 25h2v1H17zM29 25h2v1H29zM38 25h6v1H38zM53 25h6v1H53zM18 26h1v1H18zM37 26h6v1H37zM52 26h7v1H52zM28 26h4v2H28zM17 27h2v1H17zM36 27h6v1H36zM51 27h9v1H51zM29 28h2v1H29zM35 28h6v1H35zM50 28h6v1H50zM57 28h4v1H57zM16 28h4v2H16zM29 29h1v1H29zM34 29h5v1H34zM49 29h6v1H49zM58 29h4v1H58zM17 30h2v1H17zM28 30h3v1H28zM33 30h5v1H33zM48 30h6v1H48zM59 30h4v1H59zM17 31h1v1H17zM27 31h10v1H27zM47 31h6v1H47zM59 31h3v1H59zM16 32h3v1H16zM28 32h8v1H28zM45 32h7v1H45zM60 32h1v1H60zM16 33h4v1H16zM29 33h6v1H29zM44 33h6v1H44zM60 33h2v1H60zM16 34h3v1H16zM29 34h5v1H29zM43 34h6v1H43zM59 34h4v1H59zM17 35h1v1H17zM28 35h5v1H28zM42 35h6v1H42zM58 35h6v1H58zM17 36h2v1H17zM27 36h5v1H27zM41 36h6v1H41zM56 36h9v1H56zM26 37h5v1H26zM40 37h6v1H40zM55 37h11v1H55zM16 37h4v2H16zM26 38h4v1H26zM39 38h6v1H39zM54 38h6v1H54zM61 38h5v1H61zM16 39h3v1H16zM27 39h2v1H27zM38 39h6v1H38zM53 39h6v1H53zM62 39h5v1H62zM17 40h1v1H17zM37 40h6v1H37zM52 40h6v1H52zM63 40h4v1H63zM16 41h3v1H16zM38 41h4v1H38zM51 41h5v1H51zM64 41h2v1H64zM15 42h5v1H15zM39 42h2v1H39zM50 42h5v1H50zM64 42h1v1H64zM14 43h6v1H14zM49 43h5v1H49zM64 43h2v1H64zM13 44h6v1H13zM48 44h5v1H48zM62 44h5v1H62zM13 45h4v1H13zM47 45h5v1H47zM61 45h7v1H61zM13 46h3v1H13zM46 46h5v1H46zM60 46h9v1H60zM14 47h1v1H14zM47 47h3v1H47zM59 47h10v1H59zM14 48h2v1H14zM48 48h1v1H48zM58 48h6v1H58zM66 48h2v1H66zM13 49h3v1H13zM57 49h5v1H57zM12 50h5v1H12zM56 50h5v1H56zM66 50h2v1H66zM10 51h6v1H10zM55 51h5v1H55zM65 51h4v2H65zM10 52h5v1H10zM54 52h5v1H54zM11 53h3v1H11zM53 53h5v1H53zM66 53h2v1H66zM12 54h1v1H12zM52 54h5v1H52zM66 54h1v1H66zM11 55h2v1H11zM51 55h5v1H51zM65 55h3v1H65zM10 56h4v1H10zM50 56h5v1H50zM64 56h5v1H64zM9 57h5v1H9zM51 57h3v1H51zM63 57h5v1H63zM8 58h5v1H8zM62 58h5v1H62zM7 59h5v1H7zM61 59h5v1H61zM8 60h5v1H8zM60 60h5v1H60zM9 61h5v1H9zM59 61h5v1H59zM10 62h5v1H10zM58 62h5v1H58zM11 63h5v1H11zM57 63h5v1H57zM12 64h5v1H12zM56 64h5v1H56zM13 65h5v1H13zM55 65h5v1H55zM14 66h5v1H14zM53 66h6v1H53zM15 67h5v1H15zM52 67h6v1H52zM16 68h5v1H16zM51 68h6v1H51zM50 69h6v1H50zM17 69h5v2H17zM49 70h6v1H49zM18 71h5v1H18zM48 71h5v1H48zM19 72h5v1H19zM42 72h1v1H42zM47 72h5v1H47zM20 73h5v1H20zM41 73h3v1H41zM46 73h5v1H46zM21 74h5v1H21zM40 74h10v1H40zM22 75h5v1H22zM39 75h5v1H39zM45 75h4v1H45zM23 76h5v1H23zM38 76h5v1H38zM46 76h2v1H46zM24 77h5v1H24zM32 77h2v1H32zM37 77h5v1H37zM25 78h5v1H25zM31 78h4v1H31zM36 78h5v1H36zM26 79h9v1H26zM36 79h4v1H36zM27 80h7v1H27zM37 80h2v1H37zM28 81h5v1H28zM29 82h3v1H29zM30 83h1v1H30z"
+            />
+          </svg>
+          <svg
+            class="icon icon--loupe"
+            style="--x: 90.6%; --y: 5.94%; --w: 9%"
+            viewBox="0 0 90 99"
+            aria-hidden="true"
+          >
+            <path
+              d="M35 7h7v1H35zM30 8h17v1H30zM27 9h23v1H27zM25 10h28v1H25zM23 11h31v1H23zM22 12h34v1H22zM20 13h37v1H20zM19 14h40v1H19zM18 15h17v1H18zM42 15h18v1H42zM17 16h14v1H17zM46 16h15v1H46zM16 17h13v1H16zM49 17h13v1H49zM15 18h12v1H15zM51 18h12v1H51zM14 19h11v1H14zM52 19h11v1H52zM13 20h11v1H13zM54 20h10v1H54zM13 21h10v1H13zM55 21h10v1H55zM12 22h10v1H12zM56 22h9v1H56zM11 23h10v1H11zM57 23h9v1H57zM11 24h9v1H11zM57 24h10v1H57zM58 25h9v1H58zM10 25h9v2H10zM59 26h9v2H59zM10 27h8v1H10zM9 28h9v1H9zM60 28h8v1H60zM60 29h9v1H60zM9 29h8v2H9zM8 31h9v1H8zM61 30h8v3H61zM8 32h8v5H8zM8 37h7v3H8zM62 33h8v11H62zM8 40h8v5H8zM8 45h9v1H8zM61 44h8v3H61zM9 46h8v2H9zM60 47h9v1H60zM9 48h9v1H9zM60 48h8v1H60zM10 49h8v1H10zM59 49h9v2H59zM10 50h9v2H10zM58 51h9v1H58zM11 52h9v1H11zM57 52h10v1H57zM11 53h10v1H11zM57 53h9v1H57zM12 54h10v1H12zM56 54h10v1H56zM13 55h10v1H13zM55 55h10v1H55zM13 56h11v1H13zM54 56h10v1H54zM14 57h11v1H14zM52 57h12v1H52zM15 58h12v1H15zM51 58h12v1H51zM16 59h13v1H16zM49 59h13v1H49zM17 60h14v1H17zM47 60h14v1H47zM18 61h16v1H18zM43 61h19v1H43zM19 62h44v1H19zM20 63h44v1H20zM21 64h44v1H21zM23 65h31v1H23zM57 65h8v1H57zM25 66h28v1H25zM58 66h8v1H58zM27 67h23v1H27zM59 67h8v1H59zM30 68h18v1H30zM60 68h8v1H60zM35 69h8v1H35zM60 69h9v1H60zM61 70h8v1H61zM62 71h8v1H62zM63 72h8v1H63zM63 73h9v1H63zM64 74h8v1H64zM65 75h8v1H65zM66 76h8v1H66zM67 77h8v1H67zM67 78h9v1H67zM68 79h8v1H68zM69 80h8v1H69zM70 81h8v1H70zM71 82h8v2H71zM72 84h8v1H72zM73 85h8v1H73zM74 86h8v2H74zM75 88h8v1H75zM76 89h7v1H76zM77 90h5v1H77zM78 91h3v1H78z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 16.1%; --y: 13.93%; --w: 7.5%"
+            viewBox="0 0 75 82"
+            aria-hidden="true"
+          >
+            <path
+              d="M62 8h4v1H62zM59 9h8v1H59zM57 10h10v1H57zM55 11h12v1H55zM52 12h15v1H52zM50 13h17v1H50zM48 14h12v1H48zM62 14h5v2H62zM45 15h13v1H45zM43 16h13v1H43zM40 17h13v1H40zM38 18h13v1H38zM36 19h13v1H36zM33 20h13v1H33zM61 16h5v6H61zM31 21h13v1H31zM29 22h12v1H29zM26 23h13v1H26zM24 24h13v1H24zM22 25h12v1H22zM19 26h13v1H19zM60 22h5v6H60zM17 27h13v1H17zM14 28h13v1H14zM12 29h13v1H12zM10 30h13v1H10zM8 31h12v1H8zM7 32h11v1H7zM59 28h5v6H59zM7 33h8v1H7zM7 34h10v1H7zM8 35h11v1H8zM9 36h11v1H9zM11 37h11v1H11zM13 38h11v1H13zM58 34h5v6H58zM15 39h11v1H15zM17 40h11v1H17zM57 40h6v1H57zM19 41h10v1H19zM21 42h9v1H21zM23 43h7v2H23zM57 41h5v5H57zM22 45h7v1H22zM21 46h7v1H21zM56 46h6v1H56zM20 47h7v1H20zM19 48h7v1H19zM18 49h7v1H18zM17 50h7v1H17zM40 50h3v1H40zM16 51h7v1H16zM38 51h6v1H38zM56 47h5v6H56zM15 52h7v1H15zM38 52h7v1H38zM14 53h7v1H14zM37 53h9v1H37zM36 54h11v1H36zM13 54h7v2H13zM35 55h13v1H35zM12 56h7v1H12zM34 56h7v1H34zM42 56h7v1H42zM11 57h7v1H11zM33 57h7v1H33zM43 57h7v1H43zM55 53h5v6H55zM10 58h7v1H10zM32 58h7v1H32zM44 58h7v1H44zM9 59h7v1H9zM31 59h7v1H31zM45 59h7v1H45zM54 59h5v2H54zM8 60h7v1H8zM30 60h7v1H30zM46 60h7v1H46zM8 61h6v1H8zM29 61h7v1H29zM47 61h12v1H47zM7 62h7v1H7zM28 62h7v1H28zM48 62h11v1H48zM8 63h7v1H8zM27 63h7v1H27zM49 63h10v1H49zM9 64h7v1H9zM26 64h7v1H26zM50 64h9v1H50zM10 65h8v1H10zM25 65h7v1H25zM51 65h7v2H51zM11 66h8v1H11zM24 66h7v1H24zM12 67h8v1H12zM24 67h6v1H24zM52 67h6v1H52zM13 68h8v1H13zM23 68h7v1H23zM54 68h3v1H54zM14 69h15v1H14zM16 70h12v1H16zM17 71h10v1H17zM18 72h8v1H18zM19 73h6v1H19zM20 74h4v1H20z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 62.1%; --y: 14.38%; --w: 8.2%"
+            viewBox="0 0 82 73"
+            aria-hidden="true"
+          >
+            <path
+              d="M70 7h4v1H70zM66 8h9v1H66zM62 9h13v1H62zM57 10h18v1H57zM53 11h22v1H53zM48 12h27v1H48zM44 13h23v1H44zM69 13h5v1H69zM40 14h22v1H40zM68 14h6v2H68zM35 15h23v1H35zM31 16h23v1H31zM68 16h5v1H68zM26 17h23v1H26zM67 17h6v1H67zM22 18h23v1H22zM67 18h5v2H67zM18 19h22v1H18zM14 20h22v1H14zM66 20h6v1H66zM12 21h20v1H12zM66 21h5v2H66zM12 22h15v1H12zM12 23h11v1H12zM65 23h6v1H65zM12 24h8v1H12zM65 24h5v2H65zM13 25h8v1H13zM14 26h8v1H14zM64 26h6v1H64zM15 27h9v1H15zM64 27h5v2H64zM17 28h8v1H17zM18 29h8v1H18zM63 29h6v1H63zM19 30h9v1H19zM63 30h5v2H63zM21 31h8v1H21zM22 32h8v1H22zM62 32h6v1H62zM23 33h9v1H23zM62 33h5v1H62zM25 34h7v1H25zM61 34h6v1H61zM26 35h7v1H26zM61 35h5v2H61zM25 36h8v1H25zM24 37h8v1H24zM60 37h6v1H60zM23 38h8v1H23zM60 38h5v2H60zM21 39h9v1H21zM20 40h8v1H20zM59 40h6v1H59zM18 41h9v1H18zM59 41h5v2H59zM17 42h9v1H17zM16 43h8v1H16zM58 43h6v1H58zM14 44h9v1H14zM58 44h5v2H58zM13 45h8v1H13zM40 45h4v1H40zM12 46h8v1H12zM39 46h6v1H39zM57 46h6v1H57zM10 47h9v1H10zM37 47h8v1H37zM57 47h5v2H57zM9 48h8v1H9zM36 48h10v1H36zM8 49h8v1H8zM35 49h12v1H35zM56 49h6v1H56zM7 50h8v1H7zM33 50h14v1H33zM56 50h5v2H56zM7 51h6v1H7zM32 51h8v1H32zM42 51h6v1H42zM7 52h7v1H7zM31 52h8v1H31zM55 52h6v1H55zM43 52h6v2H43zM8 53h6v1H8zM29 53h9v1H29zM55 53h5v1H55zM9 54h6v1H9zM28 54h8v1H28zM44 54h6v1H44zM54 54h6v1H54zM10 55h6v1H10zM27 55h8v1H27zM45 55h6v2H45zM54 55h5v2H54zM10 56h7v1H10zM25 56h9v1H25zM11 57h7v1H11zM24 57h8v1H24zM46 57h6v1H46zM53 57h6v1H53zM12 58h7v1H12zM23 58h8v1H23zM47 58h11v2H47zM13 59h6v1H13zM21 59h9v1H21zM14 60h14v1H14zM48 60h10v1H48zM14 61h13v1H14zM49 61h8v2H49zM15 62h11v1H15zM16 63h8v1H16zM50 63h7v1H50zM17 64h6v1H17zM51 64h5v1H51zM18 65h4v1H18zM52 65h4v1H52z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 39.4%; --y: 21.92%; --w: 7.7%"
+            viewBox="0 0 77 79"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 7h4v1H8zM7 8h8v1H7zM7 9h11v1H7zM7 10h14v1H7zM7 11h17v1H7zM7 12h20v1H7zM14 13h15v1H14zM17 14h15v1H17zM8 13h5v3H8zM20 15h15v1H20zM8 16h6v1H8zM23 16h15v1H23zM25 17h16v1H25zM28 18h16v1H28zM31 19h15v1H31zM9 17h5v4H9zM34 20h15v1H34zM9 21h6v1H9zM37 21h15v1H37zM40 22h15v1H40zM42 23h16v1H42zM10 22h5v3H10zM45 24h16v1H45zM10 25h6v1H10zM48 25h15v1H48zM51 26h15v1H51zM54 27h14v1H54zM57 28h11v1H57zM11 26h5v4H11zM59 29h9v1H59zM11 30h6v1H11zM60 30h8v1H60zM58 31h10v1H58zM56 32h10v1H56zM12 31h5v3H12zM55 33h9v1H55zM12 34h6v1H12zM53 34h10v1H53zM51 35h10v1H51zM50 36h9v1H50zM48 37h10v1H48zM13 35h5v4H13zM47 38h9v1H47zM46 39h8v1H46zM46 40h7v1H46zM47 41h7v1H47zM14 39h5v4H14zM47 42h8v1H47zM14 43h6v1H14zM48 43h8v1H48zM49 44h8v1H49zM50 45h8v1H50zM15 44h5v3H15zM52 46h7v1H52zM15 47h6v1H15zM53 47h7v1H53zM33 48h5v1H33zM54 48h7v1H54zM33 49h6v1H33zM55 49h7v1H55zM32 50h8v1H32zM56 50h7v1H56zM16 48h5v4H16zM31 51h10v1H31zM57 51h7v1H57zM16 52h6v1H16zM30 52h12v1H30zM58 52h7v1H58zM29 53h14v1H29zM59 53h8v1H59zM28 54h7v1H28zM37 54h7v1H37zM60 54h8v1H60zM17 53h5v3H17zM27 55h7v1H27zM38 55h7v1H38zM61 55h8v1H61zM17 56h6v1H17zM27 56h6v1H27zM39 56h7v1H39zM62 56h7v1H62zM26 57h6v1H26zM40 57h7v1H40zM63 57h7v2H63zM25 58h7v1H25zM41 58h7v1H41zM18 57h5v3H18zM24 59h7v1H24zM42 59h7v1H42zM62 59h7v1H62zM18 60h12v1H18zM43 60h7v1H43zM61 60h8v1H61zM18 61h11v1H18zM44 61h7v1H44zM60 61h8v1H60zM19 62h9v1H19zM45 62h7v1H45zM59 62h7v1H59zM19 63h8v1H19zM46 63h7v1H46zM58 63h7v1H58zM47 64h8v1H47zM57 64h7v1H57zM19 64h7v2H19zM48 65h15v1H48zM20 66h5v1H20zM49 66h13v1H49zM21 67h2v1H21zM50 67h11v1H50zM51 68h9v1H51zM52 69h7v1H52zM53 70h5v1H53zM55 71h2v1H55z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 84.5%; --y: 28.31%; --w: 7.1%"
+            viewBox="0 0 71 86"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 7h4v1H8zM7 8h7v1H7zM7 9h9v1H7zM7 10h10v1H7zM7 11h12v1H7zM7 12h14v1H7zM13 13h10v1H13zM15 14h9v1H15zM16 15h10v1H16zM18 16h10v1H18zM20 17h10v1H20zM22 18h9v1H22zM23 19h10v1H23zM25 20h10v1H25zM27 21h10v1H27zM7 13h5v10H7zM29 22h9v1H29zM30 23h10v1H30zM8 23h4v2H8zM32 24h10v1H32zM34 25h10v1H34zM36 26h10v1H36zM37 27h10v1H37zM39 28h10v1H39zM41 29h10v1H41zM43 30h10v1H43zM45 31h9v1H45zM46 32h10v1H46zM48 33h10v1H48zM50 34h10v1H50zM52 35h9v1H52zM53 36h10v1H53zM55 37h9v1H55zM56 38h8v1H56zM53 39h11v1H53zM50 40h13v1H50zM48 41h14v1H48zM45 42h14v1H45zM42 43h14v1H42zM8 25h5v20H8zM41 44h13v1H41zM40 45h11v1H40zM9 45h4v2H9zM40 46h9v1H40zM40 47h7v1H40zM41 48h6v1H41zM42 49h6v1H42zM43 50h6v1H43zM27 51h2v1H27zM43 51h7v1H43zM25 52h5v1H25zM44 52h6v1H44zM24 53h7v1H24zM45 53h6v1H45zM23 54h9v1H23zM46 54h6v1H46zM22 55h10v1H22zM46 55h7v1H46zM21 56h12v1H21zM47 56h6v1H47zM19 57h8v1H19zM28 57h6v1H28zM48 57h6v1H48zM18 58h8v1H18zM49 58h6v1H49zM29 58h6v2H29zM17 59h8v1H17zM49 59h7v1H49zM9 47h5v14H9zM16 60h7v1H16zM30 60h6v1H30zM50 60h6v1H50zM9 61h13v1H9zM31 61h6v1H31zM51 61h6v1H51zM9 62h12v1H9zM31 62h7v1H31zM52 62h6v1H52zM9 63h11v1H9zM32 63h6v1H32zM52 63h7v1H52zM9 64h10v1H9zM33 64h6v1H33zM53 64h6v1H53zM9 65h8v1H9zM34 65h6v1H34zM54 65h6v2H54zM10 66h6v1H10zM34 66h7v1H34zM10 67h5v1H10zM35 67h6v1H35zM53 67h7v1H53zM12 68h1v1H12zM36 68h6v1H36zM52 68h8v1H52zM37 69h6v1H37zM50 69h9v1H50zM37 70h7v1H37zM49 70h8v1H49zM38 71h6v1H38zM47 71h9v1H47zM39 72h6v1H39zM46 72h9v1H46zM40 73h13v1H40zM40 74h12v1H40zM41 75h9v1H41zM42 76h7v1H42zM43 77h4v1H43z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 50.5%; --y: 29%; --w: 7.8%"
+            viewBox="0 0 78 92"
+            aria-hidden="true"
+          >
+            <path
+              d="M24 7h6v1H24zM23 8h8v1H23zM24 9h7v1H24zM24 10h5v1H24zM30 10h5v2H30zM21 11h3v3H21zM31 12h4v6H31zM21 14h4v6H21zM31 18h5v2H31zM22 20h3v3H22zM32 20h4v3H32zM41 22h1v1H41zM32 23h11v2H32zM49 24h4v1H49zM32 25h21v1H32zM32 26h5v2H32zM43 26h10v2H43zM55 27h5v1H55zM22 23h4v6H22zM43 28h7v1H43zM53 28h7v2H53zM23 29h3v2H23zM53 30h11v1H53zM53 31h4v1H53zM43 29h4v4H43zM60 31h4v2H60zM60 33h7v1H60zM33 28h4v7H33zM54 32h3v3H54zM44 33h3v2H44zM64 34h3v1H64zM23 31h4v6H23zM33 35h5v2H33zM24 37h3v3H24zM44 35h4v6H44zM54 35h4v6H54zM64 35h4v6H64zM55 41h3v2H55zM65 41h3v2H65zM14 42h4v1H14zM34 37h4v7H34zM45 41h3v3H45zM24 40h4v5H24zM8 43h10v2H8zM34 44h5v1H34zM45 44h4v1H45zM8 45h13v1H8zM45 45h3v1H45zM55 43h4v4H55zM25 45h3v3H25zM18 46h4v2H18zM55 47h3v1H55zM65 43h4v6H65zM35 45h4v4H35zM18 48h11v1H18zM8 46h4v5H8zM22 49h7v3H22zM66 49h3v3H66zM9 51h3v3H9zM25 52h4v2H25zM9 54h4v2H9zM26 54h3v3H26zM9 56h2v1H9zM12 56h4v1H12zM66 52h4v6H66zM13 57h3v2H13zM67 58h3v2H67zM13 59h1v1H13zM16 59h4v3H16zM22 61h1v1H22zM67 60h4v3H67zM20 62h4v3H20zM25 64h2v1H25zM24 65h3v3H24zM64 63h4v6H64zM24 68h4v3H24zM65 69h3v2H65zM24 71h7v1H24zM65 71h4v2H65zM28 72h3v1H28zM28 73h4v4H28zM62 73h4v4H62zM28 77h7v1H28zM60 77h6v1H60zM32 78h3v1H32zM52 78h14v1H52zM32 79h4v1H32zM43 79h23v1H43zM32 80h34v1H32zM32 81h26v1H32zM32 82h17v1H32zM32 83h9v1H32z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 6.2%; --y: 33.79%; --w: 7.9%"
+            viewBox="0 0 79 90"
+            aria-hidden="true"
+          >
+            <path
+              d="M18 8h5v1H18zM16 9h7v1H16zM26 9h1v1H26zM16 10h12v1H16zM17 11h4v1H17zM24 11h4v2H24zM17 12h1v1H17zM24 13h5v1H24zM14 13h4v2H14zM25 14h4v2H25zM15 15h3v1H15zM25 16h5v1H25zM15 16h4v3H15zM26 17h4v3H26zM26 20h5v1H26zM47 20h1v1H47zM16 19h4v3H16zM27 21h4v1H27zM34 21h4v1H34zM44 21h4v1H44zM17 22h3v1H17zM27 22h11v1H27zM41 22h8v1H41zM54 22h2v1H54zM27 23h22v1H27zM50 23h6v1H50zM17 23h4v2H17zM28 24h7v1H28zM39 24h9v1H39zM49 24h7v1H49zM18 25h3v1H18zM28 25h4v1H28zM39 25h6v1H39zM49 25h11v1H49zM28 26h5v1H28zM56 26h4v1H56zM39 26h4v2H39zM57 27h7v1H57zM18 26h4v3H18zM57 28h1v1H57zM61 28h3v1H61zM50 26h4v4H50zM29 27h4v3H29zM40 28h4v3H40zM29 30h5v1H29zM19 29h4v3H19zM61 29h4v3H61zM41 31h3v1H41zM51 30h4v3H51zM30 31h4v2H30zM41 32h4v2H41zM30 33h5v1H30zM52 33h3v1H52zM20 32h4v3H20zM62 32h4v3H62zM42 34h3v1H42zM31 34h4v2H31zM52 34h4v2H52zM21 35h3v1H21zM42 35h4v2H42zM31 36h5v1H31zM53 36h3v1H53zM63 35h4v3H63zM21 36h4v2H21zM43 37h3v1H43zM32 37h4v2H32zM53 37h4v2H53zM22 38h3v1H22zM64 38h3v1H64zM32 39h5v1H32zM54 39h3v1H54zM43 38h4v3H43zM64 39h4v2H64zM22 39h4v3H22zM44 41h4v1H44zM65 41h3v1H65zM33 40h4v3H33zM54 40h4v3H54zM44 42h2v1H44zM33 43h5v1H33zM23 42h4v3H23zM65 42h4v3H65zM16 44h1v1H16zM34 44h4v2H34zM12 45h5v1H12zM24 45h3v1H24zM9 46h8v1H9zM34 46h5v1H34zM66 45h4v3H66zM7 47h14v1H7zM35 47h3v1H35zM24 46h4v3H24zM7 48h8v1H7zM18 48h3v1H18zM67 48h3v1H67zM18 49h11v1H18zM67 49h4v2H67zM18 50h2v1H18zM22 50h7v2H22zM68 51h3v1H68zM8 49h4v4H8zM22 52h3v1H22zM26 52h4v3H26zM68 52h4v3H68zM9 53h4v3H9zM69 55h3v1H69zM27 55h3v2H27zM10 56h3v1H10zM67 56h2v1H67zM10 57h4v2H10zM66 57h4v2H66zM15 58h3v1H15zM11 59h2v1H11zM67 59h3v1H67zM14 59h4v2H14zM20 60h1v1H20zM15 61h7v1H15zM67 60h4v3H67zM18 62h4v1H18zM19 63h7v1H19zM22 64h4v1H22zM68 63h4v3H68zM23 65h7v1H23zM23 66h1v1H23zM27 66h3v1H27zM68 66h2v1H68zM66 67h3v1H66zM27 67h4v3H27zM66 68h4v3H66zM28 70h4v1H28zM34 70h1v1H34zM28 71h7v1H28zM65 71h5v1H65zM62 72h9v1H62zM59 73h12v1H59zM32 72h4v3H32zM55 74h13v1H55zM33 75h4v1H33zM52 75h13v1H52zM33 76h7v1H33zM49 76h12v1H49zM33 77h2v1H33zM45 77h13v1H45zM37 77h4v2H37zM42 78h13v1H42zM37 79h14v1H37zM38 80h10v1H38zM38 81h7v1H38zM38 82h3v1H38z"
+            />
+          </svg>
+          <svg
+            class="icon icon--loupe"
+            style="--x: 25.1%; --y: 35.16%; --w: 9.8%"
+            viewBox="0 0 98 91"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 7h12v1H32zM28 8h20v1H28zM26 9h25v1H26zM24 10h29v1H24zM22 11h33v1H22zM21 12h35v1H21zM19 13h38v1H19zM18 14h41v1H18zM17 15h16v1H17zM44 15h16v1H44zM16 16h13v1H16zM47 16h14v1H47zM15 17h12v1H15zM49 17h13v1H49zM14 18h12v1H14zM51 18h12v1H51zM13 19h11v1H13zM52 19h11v1H52zM12 20h11v1H12zM54 20h10v1H54zM12 21h10v1H12zM55 21h10v1H55zM11 22h10v1H11zM56 22h9v1H56zM11 23h9v1H11zM56 23h10v1H56zM57 24h9v1H57zM10 24h9v2H10zM58 25h9v1H58zM59 26h8v1H59zM9 26h9v2H9zM59 27h9v1H59zM9 28h8v1H9zM60 28h8v2H60zM8 29h9v1H8zM60 30h9v1H60zM8 30h8v3H8zM61 31h8v6H61zM62 37h7v3H62zM7 33h8v10H7zM61 40h8v5H61zM60 45h9v1H60zM8 43h8v4H8zM60 46h8v2H60zM8 47h9v1H8zM9 48h8v1H9zM59 48h9v1H59zM9 49h9v1H9zM59 49h8v1H59zM10 50h8v1H10zM58 50h9v1H58zM10 51h9v1H10zM57 51h10v1H57zM11 52h9v1H11zM57 52h9v1H57zM11 53h10v1H11zM56 53h9v1H56zM12 54h10v1H12zM55 54h10v1H55zM12 55h11v1H12zM54 55h10v1H54zM13 56h11v1H13zM53 56h12v1H53zM14 57h11v1H14zM51 57h15v1H51zM15 58h12v1H15zM50 58h18v1H50zM16 59h13v1H16zM48 59h21v1H48zM16 60h16v1H16zM45 60h25v1H45zM18 61h41v1H18zM61 61h10v1H61zM19 62h39v1H19zM62 62h10v1H62zM20 63h36v1H20zM63 63h10v1H63zM22 64h33v1H22zM65 64h9v1H65zM23 65h30v1H23zM66 65h9v1H66zM25 66h26v1H25zM67 66h10v1H67zM28 67h21v1H28zM68 67h10v1H68zM31 68h15v1H31zM69 68h10v1H69zM70 69h10v1H70zM71 70h10v1H71zM72 71h10v1H72zM74 72h9v1H74zM75 73h9v1H75zM76 74h9v1H76zM77 75h10v1H77zM78 76h10v1H78zM79 77h10v1H79zM80 78h10v1H80zM81 79h9v1H81zM82 80h9v1H82zM84 81h6v1H84zM85 82h5v1H85zM86 83h2v1H86z"
+            />
+          </svg>
+          <svg
+            class="icon icon--loupe"
+            style="--x: 67.7%; --y: 36.76%; --w: 7.6%"
+            viewBox="0 0 76 114"
+            aria-hidden="true"
+          >
+            <path
+              d="M34 8h4v1H34zM33 9h6v6H33zM33 15h7v11H33zM34 26h6v9H34zM34 35h7v10H34zM30 45h16v1H30zM27 46h22v1H27zM24 47h28v1H24zM23 48h31v1H23zM21 49h34v1H21zM20 50h37v1H20zM18 51h40v1H18zM17 52h18v1H17zM41 52h18v1H41zM16 53h15v1H16zM45 53h15v1H45zM15 54h13v1H15zM48 54h13v1H48zM14 55h12v1H14zM50 55h12v1H50zM13 56h12v1H13zM51 56h12v1H51zM13 57h10v1H13zM53 57h10v1H53zM12 58h10v1H12zM54 58h10v1H54zM11 59h10v1H11zM55 59h10v1H55zM11 60h9v1H11zM56 60h9v1H56zM10 61h9v2H10zM57 61h9v2H57zM58 63h9v1H58zM9 63h9v2H9zM59 64h8v1H59zM59 65h9v1H59zM8 65h9v2H8zM60 66h8v3H60zM8 67h8v2H8zM7 69h8v13H7zM61 69h8v13H61zM8 82h8v3H8zM60 82h8v3H60zM8 85h9v1H8zM59 85h9v1H59zM9 86h8v1H9zM59 86h8v1H59zM9 87h9v1H9zM58 87h9v1H58zM10 88h9v2H10zM57 88h9v2H57zM11 90h9v1H11zM56 90h9v1H56zM11 91h10v1H11zM55 91h10v1H55zM12 92h10v1H12zM54 92h10v1H54zM12 93h11v1H12zM53 93h11v1H53zM13 94h11v1H13zM52 94h11v1H52zM14 95h12v1H14zM50 95h12v1H50zM15 96h13v1H15zM48 96h13v1H48zM16 97h14v1H16zM46 97h14v1H46zM17 98h16v1H17zM42 98h17v1H42zM18 99h40v1H18zM19 100h38v1H19zM21 101h34v1H21zM22 102h32v1H22zM24 103h28v1H24zM26 104h24v1H26zM29 105h18v1H29zM34 106h9v1H34z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 39.3%; --y: 49.32%; --w: 7.4%"
+            viewBox="0 0 74 96"
+            aria-hidden="true"
+          >
+            <path
+              d="M48 8h1v1H48zM52 8h3v1H52zM47 9h3v1H47zM51 9h5v1H51zM46 10h11v1H46zM45 11h5v1H45zM52 11h6v1H52zM45 12h4v1H45zM54 12h3v1H54zM44 13h4v1H44zM55 13h2v1H55zM43 14h5v1H43zM56 14h1v1H56zM42 15h5v1H42zM55 15h3v1H55zM42 16h4v1H42zM54 16h5v1H54zM41 17h4v1H41zM53 17h5v2H53zM40 18h5v1H40zM39 19h5v1H39zM52 19h5v1H52zM39 20h4v1H39zM51 20h5v1H51zM38 21h4v1H38zM50 21h5v2H50zM16 22h1v1H16zM37 22h5v1H37zM16 23h3v1H16zM36 23h5v1H36zM49 23h5v1H49zM15 24h5v1H15zM36 24h4v1H36zM48 24h5v1H48zM14 25h7v1H14zM35 25h4v1H35zM47 25h5v2H47zM13 26h10v1H13zM34 26h5v1H34zM13 27h4v1H13zM18 27h6v1H18zM33 27h5v1H33zM46 27h5v1H46zM12 28h4v1H12zM19 28h6v1H19zM33 28h4v1H33zM45 28h8v1H45zM11 29h5v1H11zM20 29h4v1H20zM32 29h4v1H32zM44 29h10v1H44zM10 30h5v1H10zM22 30h1v1H22zM31 30h5v1H31zM44 30h5v1H44zM50 30h5v1H50zM10 31h4v1H10zM22 31h2v1H22zM30 31h5v1H30zM43 31h5v1H43zM52 31h4v1H52zM30 32h4v1H30zM42 32h5v1H42zM53 32h3v1H53zM9 32h4v2H9zM21 32h4v2H21zM29 33h4v1H29zM54 33h1v1H54zM41 33h5v2H41zM22 34h2v1H22zM28 34h5v1H28zM54 34h2v1H54zM11 34h1v2H11zM23 35h1v1H23zM27 35h5v1H27zM40 35h5v1H40zM53 35h4v1H53zM22 36h3v1H22zM27 36h4v1H27zM39 36h5v1H39zM52 36h7v1H52zM10 36h4v2H10zM22 37h8v1H22zM51 37h9v1H51zM38 37h5v2H38zM10 38h3v1H10zM21 38h9v1H21zM51 38h10v1H51zM23 39h6v1H23zM37 39h5v1H37zM50 39h4v1H50zM56 39h6v1H56zM11 40h3v1H11zM24 40h4v1H24zM36 40h5v1H36zM49 40h5v1H49zM57 40h5v1H57zM10 41h5v1H10zM23 41h4v1H23zM48 41h5v1H48zM59 41h2v1H59zM35 41h5v2H35zM10 42h4v1H10zM22 42h5v1H22zM48 42h4v1H48zM11 43h2v1H11zM21 43h5v1H21zM34 43h5v1H34zM47 43h4v1H47zM59 43h3v1H59zM12 44h1v1H12zM21 44h4v1H21zM33 44h5v1H33zM46 44h5v1H46zM59 44h4v1H59zM12 45h3v1H12zM21 45h3v1H21zM33 45h4v1H33zM45 45h5v1H45zM58 45h6v1H58zM23 46h1v1H23zM34 46h3v1H34zM45 46h4v1H45zM57 46h8v1H57zM11 46h4v2H11zM35 47h1v1H35zM44 47h4v1H44zM56 47h9v1H56zM43 48h5v1H43zM56 48h4v1H56zM62 48h2v1H62zM13 48h1v2H13zM42 49h5v1H42zM55 49h4v1H55zM63 49h1v1H63zM12 50h4v1H12zM43 50h3v1H43zM54 50h5v1H54zM62 50h4v2H62zM11 51h5v1H11zM44 51h1v1H44zM53 51h5v1H53zM10 52h5v1H10zM53 52h4v1H53zM62 52h3v1H62zM10 53h4v1H10zM52 53h4v1H52zM63 53h2v2H63zM9 54h5v1H9zM51 54h5v1H51zM10 55h3v1H10zM50 55h5v1H50zM63 55h4v1H63zM11 56h1v1H11zM50 56h4v1H50zM62 56h4v1H62zM11 57h2v1H11zM49 57h4v1H49zM61 57h5v1H61zM10 58h4v1H10zM48 58h5v1H48zM60 58h5v1H60zM9 59h5v1H9zM49 59h3v1H49zM60 59h4v1H60zM9 60h4v1H9zM59 60h4v1H59zM58 61h5v1H58zM8 61h4v2H8zM57 62h5v1H57zM10 63h1v1H10zM57 63h4v1H57zM10 64h2v1H10zM56 64h4v1H56zM9 65h4v1H9zM55 65h5v1H55zM8 66h5v1H8zM54 66h5v1H54zM7 67h5v1H7zM54 67h4v1H54zM7 68h4v1H7zM53 68h4v1H53zM7 69h6v1H7zM52 69h5v1H52zM8 70h6v1H8zM51 70h5v1H51zM9 71h6v1H9zM51 71h4v1H51zM11 72h6v1H11zM50 72h4v1H50zM12 73h6v1H12zM49 73h5v1H49zM13 74h6v1H13zM48 74h5v1H48zM15 75h6v1H15zM48 75h4v1H48zM16 76h6v1H16zM43 76h2v1H43zM47 76h4v1H47zM17 77h6v1H17zM42 77h9v1H42zM19 78h6v1H19zM41 78h5v1H41zM47 78h3v1H47zM20 79h6v1H20zM41 79h4v1H41zM48 79h1v1H48zM21 80h6v1H21zM40 80h4v1H40zM23 81h6v1H23zM39 81h5v1H39zM24 82h6v1H24zM34 82h2v1H34zM38 82h5v1H38zM25 83h6v1H25zM33 83h9v1H33zM27 84h10v1H27zM38 84h3v1H38zM28 85h8v1H28zM29 86h7v1H29zM31 87h4v1H31zM32 88h2v1H32z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 77.9%; --y: 50.91%; --w: 7.7%"
+            viewBox="0 0 77 96"
+            aria-hidden="true"
+          >
+            <path
+              d="M34 7h6v1H34zM34 8h7v2H34zM36 10h5v1H36zM30 10h4v4H30zM40 11h4v6H40zM30 14h3v3H30zM39 17h5v1H39zM29 17h4v4H29zM29 21h3v2H29zM39 18h4v6H39zM38 24h4v1H38zM38 25h7v1H38zM28 23h4v4H28zM38 26h11v2H38zM44 28h5v1H44zM28 27h3v3H28zM38 28h4v2H38zM48 29h4v1H48zM37 30h5v1H37zM48 30h10v3H48zM27 30h4v4H27zM48 33h3v1H48zM52 33h6v1H52zM57 34h3v1H57zM27 34h3v2H27zM37 31h4v6H37zM47 34h4v4H47zM57 35h7v3H57zM10 37h4v1H10zM9 38h10v1H9zM62 38h2v1H62zM26 36h4v4H26zM47 38h3v2H47zM9 39h11v1H9zM57 38h3v3H57zM9 40h10v1H9zM63 39h4v3H63zM9 41h4v1H9zM17 41h2v1H17zM36 37h4v6H36zM26 40h3v3H26zM66 42h2v1H66zM46 40h4v4H46zM56 41h4v3H56zM9 42h3v2H9zM35 43h5v1H35zM19 42h3v3H19zM66 43h4v2H66zM25 43h4v3H25zM21 45h1v1H21zM46 44h3v3H46zM56 44h3v3H56zM22 46h7v1H22zM8 44h4v4H8zM66 45h3v3H66zM21 47h7v2H21zM45 47h4v2H45zM35 44h4v6H35zM8 48h3v2H8zM47 49h2v1H47zM55 47h4v4H55zM10 50h1v1H10zM65 48h4v4H65zM24 49h4v4H24zM11 51h3v2H11zM55 51h3v3H55zM65 52h3v2H65zM10 53h4v1H10zM24 53h3v2H24zM13 54h2v1H13zM57 54h1v1H57zM64 54h4v4H64zM13 55h4v3H13zM16 58h3v1H16zM64 58h3v3H64zM16 59h4v3H16zM19 62h3v1H19zM19 63h4v1H19zM63 61h4v4H63zM19 64h3v2H19zM63 65h3v2H63zM18 66h4v3H18zM21 69h2v1H21zM62 67h4v4H62zM59 71h1v1H59zM62 71h3v1H62zM21 70h4v3H21zM58 72h4v3H58zM21 73h3v2H21zM20 75h4v1H20zM23 76h1v1H23zM58 75h3v3H58zM23 77h4v3H23zM57 78h4v3H57zM23 80h6v1H23zM23 81h12v1H23zM54 81h3v1H54zM58 81h2v1H58zM23 82h19v1H23zM53 82h4v2H53zM25 83h23v1H25zM31 84h26v1H31zM38 85h19v1H38zM44 86h12v1H44zM51 87h5v1H51z"
+            />
+          </svg>
+          <svg
+            class="icon icon--loupe"
+            style="--x: 16.6%; --y: 54.34%; --w: 10.3%"
+            viewBox="0 0 103 86"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 8h5v1H8zM8 9h6v1H8zM7 10h9v1H7zM7 11h11v1H7zM8 12h11v1H8zM9 13h12v1H9zM10 14h12v1H10zM12 15h12v1H12zM13 16h12v1H13zM58 16h12v1H58zM15 17h12v1H15zM55 17h19v1H55zM16 18h12v1H16zM52 18h25v1H52zM18 19h12v1H18zM50 19h29v1H50zM19 20h12v1H19zM48 20h32v1H48zM21 21h12v1H21zM47 21h35v1H47zM22 22h12v1H22zM45 22h38v1H45zM24 23h12v1H24zM44 23h40v1H44zM26 24h12v1H26zM43 24h16v1H43zM70 24h16v1H70zM27 25h12v1H27zM42 25h14v1H42zM73 25h14v1H73zM29 26h24v1H29zM75 26h13v1H75zM30 27h22v1H30zM77 27h11v1H77zM32 28h18v1H32zM78 28h11v1H78zM33 29h16v1H33zM79 29h11v1H79zM35 30h13v1H35zM80 30h11v1H80zM36 31h11v1H36zM81 31h10v1H81zM37 32h9v1H37zM82 32h10v1H82zM83 33h9v1H83zM36 33h9v2H36zM84 34h9v2H84zM35 35h9v2H35zM85 36h9v2H85zM35 37h8v1H35zM34 38h9v1H34zM86 38h8v2H86zM34 39h8v3H34zM33 42h8v10H33zM33 52h9v1H33zM87 40h8v14H87zM86 54h9v1H86zM34 53h8v3H34zM86 55h8v2H86zM34 56h9v1H34zM35 57h8v1H35zM85 57h9v1H85zM35 58h9v1H35zM85 58h8v1H85zM36 59h8v1H36zM84 59h9v1H84zM36 60h9v1H36zM83 60h9v2H83zM36 61h10v1H36zM37 62h10v1H37zM82 62h9v1H82zM38 63h10v1H38zM81 63h10v1H81zM38 64h11v1H38zM80 64h10v1H80zM39 65h11v1H39zM79 65h10v1H79zM40 66h11v1H40zM77 66h12v1H77zM41 67h12v1H41zM76 67h12v1H76zM41 68h14v1H41zM74 68h13v1H74zM42 69h15v1H42zM71 69h15v1H71zM43 70h42v1H43zM45 71h39v1H45zM46 72h36v1H46zM47 73h34v1H47zM49 74h30v1H49zM51 75h26v1H51zM53 76h22v1H53zM57 77h15v1H57z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 56.8%; --y: 55.02%; --w: 7.4%"
+            viewBox="0 0 74 81"
+            aria-hidden="true"
+          >
+            <path
+              d="M62 7h4v1H62zM59 8h8v1H59zM57 9h10v1H57zM54 10h13v1H54zM52 11h15v1H52zM50 12h17v1H50zM47 13h13v1H47zM45 14h13v1H45zM43 15h12v1H43zM40 16h13v1H40zM38 17h13v1H38zM61 13h5v6H61zM36 18h12v1H36zM33 19h13v1H33zM31 20h13v1H31zM28 21h13v1H28zM26 22h13v1H26zM24 23h13v1H24zM60 19h5v6H60zM21 24h13v1H21zM19 25h13v1H19zM59 25h6v1H59zM17 26h12v1H17zM14 27h13v1H14zM12 28h13v1H12zM10 29h12v1H10zM59 26h5v5H59zM8 30h12v1H8zM7 31h11v1H7zM58 31h6v1H58zM7 32h8v1H7zM7 33h9v1H7zM8 34h10v1H8zM9 35h11v1H9zM11 36h11v1H11zM58 32h5v6H58zM13 37h11v1H13zM15 38h11v1H15zM17 39h11v1H17zM19 40h10v1H19zM21 41h9v1H21zM22 42h8v1H22zM57 38h5v6H57zM23 43h6v1H23zM22 44h7v1H22zM21 45h7v1H21zM20 46h7v1H20zM19 47h7v1H19zM18 48h7v1H18zM56 44h5v6H56zM17 49h7v1H17zM39 49h4v1H39zM16 50h7v1H16zM38 50h6v1H38zM15 51h7v1H15zM37 51h8v1H37zM14 52h7v1H14zM36 52h10v1H36zM13 53h7v1H13zM35 53h12v1H35zM12 54h7v1H12zM34 54h14v1H34zM55 50h5v6H55zM11 55h7v1H11zM34 55h6v1H34zM41 55h8v1H41zM10 56h7v1H10zM33 56h7v1H33zM42 56h8v1H42zM9 57h7v1H9zM32 57h7v1H32zM43 57h7v1H43zM31 58h7v1H31zM44 58h7v1H44zM8 58h7v2H8zM30 59h7v1H30zM45 59h7v1H45zM54 56h5v5H54zM29 60h7v1H29zM46 60h7v1H46zM7 60h7v2H7zM28 61h7v1H28zM47 61h12v1H47zM8 62h7v1H8zM27 62h7v1H27zM48 62h10v1H48zM8 63h8v1H8zM26 63h7v1H26zM49 63h9v1H49zM9 64h8v1H9zM25 64h7v1H25zM50 64h8v1H50zM11 65h7v1H11zM24 65h7v1H24zM51 65h7v1H51zM12 66h8v1H12zM23 66h7v1H23zM52 66h6v1H52zM13 67h8v1H13zM22 67h7v1H22zM53 67h4v1H53zM14 68h14v1H14zM15 69h12v1H15zM16 70h10v1H16zM18 71h8v1H18zM19 72h6v1H19zM20 73h4v1H20z"
+            />
+          </svg>
+          <svg
+            class="icon icon--loupe"
+            style="--x: 90.8%; --y: 58.68%; --w: 7.7%"
+            viewBox="0 0 77 113"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 7h14v1H32zM28 8h21v1H28zM26 9h26v1H26zM24 10h30v1H24zM22 11h33v1H22zM21 12h36v1H21zM19 13h39v1H19zM18 14h41v1H18zM17 15h15v1H17zM45 15h15v1H45zM16 16h13v1H16zM48 16h13v1H48zM15 17h12v1H15zM50 17h12v1H50zM14 18h12v1H14zM52 18h11v1H52zM14 19h10v1H14zM53 19h11v1H53zM13 20h10v1H13zM54 20h11v1H54zM12 21h10v1H12zM55 21h10v1H55zM12 22h9v1H12zM56 22h10v1H56zM57 23h9v1H57zM11 23h9v2H11zM58 24h9v1H58zM10 25h9v1H10zM59 25h8v1H59zM10 26h8v1H10zM59 26h9v1H59zM9 27h9v1H9zM60 27h8v1H60zM60 28h9v1H60zM9 28h8v2H9zM8 30h9v1H8zM61 29h8v3H61zM61 32h9v1H61zM8 31h8v6H8zM8 37h7v2H8zM62 33h8v10H62zM8 39h8v6H8zM61 43h8v3H61zM8 45h9v1H8zM60 46h9v1H60zM9 46h8v2H9zM60 47h8v2H60zM9 48h9v1H9zM59 49h9v1H59zM10 49h9v2H10zM58 50h9v2H58zM11 51h9v1H11zM11 52h10v1H11zM57 52h9v1H57zM12 53h9v1H12zM56 53h10v1H56zM12 54h10v1H12zM55 54h10v1H55zM13 55h10v1H13zM54 55h11v1H54zM14 56h11v1H14zM53 56h11v1H53zM14 57h12v1H14zM51 57h12v1H51zM15 58h13v1H15zM50 58h12v1H50zM16 59h14v1H16zM48 59h13v1H48zM17 60h16v1H17zM45 60h15v1H45zM18 61h41v1H18zM20 62h38v1H20zM21 63h36v1H21zM22 64h33v1H22zM24 65h29v1H24zM26 66h25v1H26zM29 67h20v1H29zM33 68h12v1H33zM38 69h7v8H38zM39 77h6v10H39zM39 87h7v12H39zM40 99h6v5H40zM40 104h5v1H40zM42 105h2v1H42z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 4.1%; --y: 64.84%; --w: 7.8%"
+            viewBox="0 0 78 79"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 7h4v1H9zM8 8h8v1H8zM8 9h10v1H8zM8 10h13v1H8zM8 11h16v1H8zM8 12h19v1H8zM8 13h22v1H8zM17 14h16v1H17zM20 15h15v1H20zM23 16h15v1H23zM9 14h5v4H9zM26 17h15v1H26zM9 18h6v1H9zM29 18h15v1H29zM31 19h16v1H31zM34 20h16v1H34zM10 19h5v3H10zM37 21h15v1H37zM10 22h6v1H10zM40 22h15v1H40zM43 23h15v1H43zM46 24h15v1H46zM48 25h16v1H48zM11 23h5v4H11zM51 26h16v1H51zM11 27h6v1H11zM54 27h14v1H54zM57 28h12v1H57zM60 29h9v1H60zM12 28h5v3H12zM61 30h8v1H61zM12 31h6v1H12zM59 31h9v1H59zM57 32h10v1H57zM55 33h10v1H55zM54 34h10v1H54zM13 32h5v4H13zM52 35h10v1H52zM50 36h10v1H50zM49 37h10v1H49zM48 38h9v1H48zM14 36h5v4H14zM47 39h8v1H47zM14 40h6v1H14zM47 40h7v2H47zM48 42h7v1H48zM15 41h5v3H15zM49 43h7v1H49zM15 44h6v1H15zM50 44h7v1H50zM51 45h7v1H51zM52 46h8v1H52zM53 47h8v1H53zM16 45h5v4H16zM34 48h4v1H34zM54 48h8v1H54zM16 49h6v1H16zM33 49h6v1H33zM55 49h8v1H55zM33 50h7v1H33zM56 50h8v1H56zM32 51h9v1H32zM58 51h7v1H58zM17 50h5v3H17zM31 52h11v1H31zM59 52h7v1H59zM17 53h6v1H17zM30 53h14v1H30zM60 53h7v1H60zM29 54h7v1H29zM37 54h8v1H37zM61 54h7v1H61zM28 55h7v1H28zM38 55h8v1H38zM62 55h7v1H62zM27 56h7v1H27zM39 56h8v1H39zM63 56h7v1H63zM18 54h5v4H18zM27 57h6v1H27zM40 57h8v1H40zM64 57h7v1H64zM18 58h6v1H18zM26 58h6v1H26zM41 58h8v1H41zM64 58h6v1H64zM19 59h5v1H19zM25 59h6v1H25zM42 59h8v1H42zM63 59h7v1H63zM19 60h12v1H19zM44 60h7v1H44zM62 60h7v1H62zM19 61h11v1H19zM45 61h7v1H45zM61 61h7v1H61zM19 62h10v1H19zM46 62h7v1H46zM60 62h7v1H60zM20 63h8v1H20zM47 63h7v1H47zM59 63h7v1H59zM20 64h7v1H20zM48 64h7v1H48zM58 64h7v1H58zM20 65h6v1H20zM49 65h7v1H49zM57 65h7v1H57zM21 66h4v1H21zM50 66h13v1H50zM22 67h2v1H22zM51 67h11v1H51zM52 68h9v1H52zM53 69h7v1H53zM54 70h5v1H54zM55 71h3v1H55z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 30.2%; --y: 72.6%; --w: 9.4%"
+            viewBox="0 0 94 76"
+            aria-hidden="true"
+          >
+            <path
+              d="M30 7h4v1H30zM29 8h7v1H29zM29 9h8v1H29zM29 10h10v1H29zM29 11h12v1H29zM29 12h14v1H29zM29 13h16v1H29zM36 14h11v1H36zM38 15h11v1H38zM30 14h5v3H30zM40 16h11v1H40zM30 17h6v1H30zM42 17h11v1H42zM44 18h11v1H44zM46 19h11v1H46zM48 20h11v1H48zM31 18h5v4H31zM49 21h12v1H49zM31 22h6v1H31zM51 22h12v1H51zM53 23h11v1H53zM55 24h11v1H55zM32 23h5v3H32zM9 25h3v1H9zM57 25h11v1H57zM8 26h18v1H8zM32 26h6v1H32zM59 26h11v1H59zM61 27h11v1H61zM63 28h11v1H63zM65 29h11v1H65zM7 27h31v4H7zM67 30h11v1H67zM25 31h12v1H25zM69 31h11v1H69zM71 32h11v1H71zM73 33h11v1H73zM75 34h11v1H75zM76 35h11v1H76zM78 36h9v1H78zM79 37h8v1H79zM78 38h9v1H78zM76 39h10v1H76zM74 40h10v1H74zM7 31h5v11H7zM72 41h10v1H72zM7 42h17v1H7zM71 42h10v1H71zM7 43h31v1H7zM69 43h10v1H69zM7 44h32v1H7zM67 44h10v1H67zM7 45h33v1H7zM66 45h10v1H66zM9 46h31v1H9zM64 46h10v1H64zM23 47h17v1H23zM62 47h10v1H62zM61 48h9v1H61zM59 49h10v1H59zM57 50h10v1H57zM55 51h10v1H55zM54 52h10v1H54zM52 53h10v1H52zM50 54h10v1H50zM49 55h10v1H49zM34 48h5v9H34zM47 56h10v1H47zM45 57h10v1H45zM44 58h9v1H44zM42 59h10v1H42zM33 57h5v4H33zM40 60h10v1H40zM33 61h15v1H33zM33 62h14v1H33zM33 63h12v1H33zM33 64h10v1H33zM33 65h8v1H33zM33 66h7v1H33zM33 67h5v1H33zM35 68h1v1H35z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 59.3%; --y: 76.48%; --w: 8%"
+            viewBox="0 0 80 91"
+            aria-hidden="true"
+          >
+            <path
+              d="M19 8h5v1H19zM17 9h7v1H17zM17 10h11v1H17zM17 11h5v1H17zM24 11h4v1H24zM17 12h2v1H17zM24 12h5v1H24zM15 13h3v2H15zM25 13h4v2H25zM25 15h5v1H25zM15 15h4v2H15zM26 16h4v2H26zM16 17h3v1H16zM26 18h5v1H26zM16 18h4v2H16zM27 19h4v2H27zM17 20h3v1H17zM27 21h5v1H27zM35 21h3v1H35zM45 21h4v1H45zM28 22h11v1H28zM42 22h7v1H42zM55 22h1v1H55zM17 21h4v3H17zM28 23h21v1H28zM51 23h5v1H51zM28 24h8v1H28zM39 24h18v1H39zM28 25h5v1H28zM39 25h7v1H39zM50 25h10v1H50zM18 24h4v3H18zM40 26h3v1H40zM57 26h4v1H57zM29 26h4v2H29zM50 26h4v2H50zM19 27h3v1H19zM57 27h8v1H57zM40 27h4v2H40zM29 28h5v1H29zM51 28h3v1H51zM58 28h1v1H58zM19 28h4v2H19zM61 28h4v2H61zM41 29h3v1H41zM30 29h4v2H30zM51 29h4v2H51zM20 30h3v1H20zM62 30h3v1H62zM30 31h5v1H30zM52 31h3v1H52zM41 30h4v3H41zM62 31h4v2H62zM20 31h4v3H20zM63 33h3v1H63zM31 32h4v3H31zM52 32h4v3H52zM42 33h4v3H42zM31 35h5v1H31zM21 34h4v3H21zM63 34h4v3H63zM43 36h3v1H43zM53 35h4v3H53zM32 36h4v2H32zM22 37h3v1H22zM43 37h4v2H43zM32 38h5v1H32zM54 38h3v1H54zM64 37h4v3H64zM22 38h4v2H22zM44 39h3v1H44zM33 39h4v2H33zM54 39h4v2H54zM23 40h3v1H23zM65 40h3v1H65zM44 40h4v2H44zM33 41h5v1H33zM55 41h3v2H55zM65 41h4v2H65zM44 42h3v1H44zM23 41h4v3H23zM66 43h3v1H66zM34 42h4v3H34zM16 44h1v1H16zM13 45h5v1H13zM34 45h5v1H34zM24 44h4v3H24zM66 44h4v3H66zM10 46h8v1H10zM35 46h4v2H35zM8 47h14v1H8zM25 47h4v2H25zM8 48h8v1H8zM67 47h4v3H67zM18 48h4v2H18zM8 49h5v1H8zM23 49h6v1H23zM8 50h4v1H8zM19 50h2v1H19zM22 50h7v1H22zM68 50h3v1H68zM9 51h3v1H9zM22 51h8v1H22zM68 51h4v2H68zM23 52h2v1H23zM26 52h4v1H26zM9 52h4v2H9zM27 53h3v1H27zM69 53h3v1H69zM10 54h3v1H10zM69 54h4v2H69zM27 54h4v3H27zM68 56h2v1H68zM10 55h4v3H10zM28 57h1v1H28zM66 57h4v1H66zM11 58h4v1H11zM16 58h2v1H16zM67 58h3v1H67zM11 59h7v1H11zM67 59h4v2H67zM15 60h4v1H15zM21 60h1v1H21zM15 61h7v1H15zM68 61h3v1H68zM19 62h4v1H19zM19 63h7v1H19zM68 62h4v3H68zM23 64h4v1H23zM23 65h8v1H23zM69 65h4v1H69zM24 66h1v1H24zM69 66h2v1H69zM27 66h4v2H27zM66 67h4v2H66zM28 68h3v1H28zM67 69h3v1H67zM28 69h4v2H28zM67 70h4v1H67zM29 71h7v1H29zM66 71h5v1H66zM29 72h1v1H29zM32 72h4v1H32zM63 72h8v1H63zM33 73h3v1H33zM60 73h11v1H60zM56 74h13v1H56zM33 74h4v2H33zM53 75h13v1H53zM34 76h3v1H34zM38 76h3v1H38zM50 76h12v1H50zM34 77h2v1H34zM37 77h4v1H37zM46 77h13v1H46zM38 78h3v1H38zM43 78h13v1H43zM38 79h14v1H38zM38 80h11v1H38zM38 81h8v1H38zM39 82h3v1H39z"
+            />
+          </svg>
+          <svg
+            class="icon icon--cursor"
+            style="--x: 74.1%; --y: 77.63%; --w: 7.7%"
+            viewBox="0 0 77 79"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 7h3v1H9zM8 8h7v1H8zM7 9h11v1H7zM7 10h14v1H7zM8 11h15v1H8zM8 12h18v1H8zM14 13h15v1H14zM8 13h5v2H8zM17 14h15v1H17zM8 15h6v1H8zM20 15h15v1H20zM22 16h16v1H22zM25 17h15v1H25zM9 16h5v3H9zM28 18h15v1H28zM9 19h6v1H9zM31 19h15v1H31zM34 20h15v1H34zM37 21h15v1H37zM39 22h16v1H39zM10 20h5v4H10zM42 23h15v1H42zM10 24h6v1H10zM45 24h15v1H45zM48 25h15v1H48zM51 26h15v1H51zM11 25h5v3H11zM54 27h14v1H54zM11 28h6v1H11zM56 28h13v1H56zM59 29h10v1H59zM60 30h9v1H60zM59 31h9v1H59zM12 29h5v4H12zM57 32h10v1H57zM12 33h6v1H12zM55 33h10v1H55zM54 34h9v1H54zM52 35h10v1H52zM13 34h5v3H13zM50 36h10v1H50zM13 37h6v1H13zM49 37h9v1H49zM47 38h10v1H47zM47 39h8v1H47zM47 40h6v1H47zM14 38h5v4H14zM47 41h7v1H47zM47 42h8v1H47zM48 43h8v1H48zM50 44h7v1H50zM15 42h5v4H15zM51 45h7v1H51zM15 46h6v1H15zM52 46h7v1H52zM53 47h7v1H53zM34 48h4v1H34zM54 48h7v1H54zM16 47h5v3H16zM33 49h6v1H33zM55 49h7v1H55zM16 50h6v1H16zM32 50h8v1H32zM56 50h7v1H56zM31 51h10v1H31zM57 51h8v1H57zM31 52h11v1H31zM58 52h8v1H58zM30 53h13v1H30zM59 53h8v1H59zM17 51h5v4H17zM29 54h7v1H29zM37 54h7v1H37zM60 54h8v1H60zM17 55h6v1H17zM28 55h7v1H28zM38 55h7v1H38zM61 55h8v1H61zM27 56h7v1H27zM39 56h7v1H39zM62 56h8v1H62zM26 57h7v1H26zM40 57h7v1H40zM18 56h5v3H18zM64 57h6v2H64zM25 58h7v1H25zM41 58h7v1H41zM18 59h6v1H18zM25 59h6v1H25zM42 59h7v1H42zM63 59h7v1H63zM43 60h7v1H43zM62 60h7v1H62zM19 60h11v2H19zM44 61h7v1H44zM61 61h7v1H61zM19 62h10v1H19zM45 62h8v1H45zM60 62h7v1H60zM19 63h9v1H19zM46 63h8v1H46zM59 63h7v1H59zM19 64h8v1H19zM47 64h8v1H47zM58 64h7v1H58zM20 65h6v1H20zM48 65h8v1H48zM57 65h7v1H57zM20 66h5v1H20zM49 66h14v1H49zM21 67h3v1H21zM50 67h12v1H50zM51 68h10v1H51zM53 69h7v1H53zM54 70h5v1H54zM55 71h3v1H55z"
+            />
+          </svg>
+          <svg
+            class="icon icon--finger"
+            style="--x: 15.9%; --y: 78.31%; --w: 8%"
+            viewBox="0 0 80 90"
+            aria-hidden="true"
+          >
+            <path
+              d="M21 7h2v1H21zM18 8h6v1H18zM17 9h7v1H17zM26 9h2v1H26zM17 10h11v1H17zM17 11h3v1H17zM24 11h4v1H24zM16 12h2v1H16zM24 12h5v1H24zM14 13h4v1H14zM25 13h4v2H25zM15 14h3v1H15zM25 15h5v1H25zM15 15h4v2H15zM26 16h4v2H26zM16 17h3v1H16zM26 18h5v1H26zM16 18h4v3H16zM37 20h1v1H37zM47 20h1v1H47zM27 19h4v3H27zM34 21h4v1H34zM43 21h6v1H43zM27 22h12v1H27zM40 22h9v1H40zM53 22h3v1H53zM17 21h4v3H17zM28 23h10v1H28zM39 23h17v1H39zM28 24h7v1H28zM39 24h9v1H39zM49 24h8v1H49zM58 24h2v1H58zM28 25h5v1H28zM39 25h5v1H39zM50 25h6v1H50zM57 25h3v1H57zM18 24h4v3H18zM40 26h3v1H40zM57 26h4v1H57zM63 26h1v1H63zM29 26h4v2H29zM50 26h4v2H50zM19 27h3v1H19zM57 27h8v1H57zM40 27h4v2H40zM29 28h5v1H29zM51 28h3v1H51zM19 28h4v2H19zM61 28h4v2H61zM41 29h3v1H41zM30 29h4v2H30zM51 29h4v2H51zM20 30h3v1H20zM62 30h3v1H62zM30 31h5v1H30zM52 31h3v1H52zM41 30h4v3H41zM62 31h4v2H62zM20 31h4v3H20zM63 33h3v1H63zM31 32h4v3H31zM52 32h4v3H52zM42 33h4v3H42zM31 35h5v1H31zM21 34h4v3H21zM63 34h4v3H63zM43 36h3v1H43zM53 35h4v3H53zM32 36h4v2H32zM22 37h3v1H22zM43 37h4v2H43zM32 38h5v1H32zM54 38h3v1H54zM64 37h4v3H64zM22 38h4v2H22zM44 39h3v1H44zM33 39h4v2H33zM54 39h4v2H54zM23 40h3v1H23zM65 40h3v1H65zM44 40h4v2H44zM33 41h5v1H33zM55 41h3v1H55zM65 41h4v2H65zM45 42h1v1H45zM55 42h2v1H55zM23 41h4v3H23zM66 43h3v1H66zM34 42h4v3H34zM15 44h2v1H15zM12 45h5v1H12zM34 45h5v1H34zM24 44h4v3H24zM66 44h4v3H66zM8 46h10v1H8zM20 46h1v1H20zM35 46h4v1H35zM7 47h10v1H7zM25 47h3v1H25zM35 47h2v1H35zM18 47h4v2H18zM8 48h6v1H8zM25 48h4v1H25zM67 47h4v3H67zM18 49h11v1H18zM8 49h4v2H8zM22 50h7v1H22zM68 50h3v1H68zM9 51h3v1H9zM22 51h8v1H22zM68 51h4v2H68zM23 52h1v1H23zM26 52h4v1H26zM27 53h3v1H27zM69 53h3v1H69zM9 52h4v3H9zM69 54h4v1H69zM27 54h4v2H27zM69 55h2v1H69zM27 56h3v1H27zM67 56h3v1H67zM10 55h4v3H10zM66 57h4v1H66zM11 58h7v1H11zM67 58h3v1H67zM11 59h1v1H11zM14 59h4v1H14zM67 59h4v2H67zM15 60h7v1H15zM15 61h2v1H15zM19 61h3v1H19zM68 61h3v1H68zM19 62h4v1H19zM24 62h2v1H24zM19 63h3v1H19zM23 63h3v1H23zM68 62h4v3H68zM23 64h4v1H23zM29 64h1v1H29zM23 65h7v1H23zM69 65h3v1H69zM68 66h2v1H68zM27 66h4v2H27zM66 67h4v2H66zM28 68h3v1H28zM67 69h3v1H67zM28 69h4v2H28zM34 70h1v1H34zM67 70h4v1H67zM29 71h7v1H29zM65 71h6v1H65zM32 72h4v1H32zM61 72h10v1H61zM33 73h3v1H33zM58 73h13v1H58zM55 74h12v1H55zM33 74h4v2H33zM51 75h13v1H51zM33 76h8v1H33zM48 76h13v1H48zM34 77h1v1H34zM37 77h4v1H37zM45 77h12v1H45zM38 78h16v1H38zM38 79h13v1H38zM38 80h10v1H38zM38 81h6v1H38zM39 82h2v1H39z"
+            />
+          </svg>
+          <svg
+            class="icon icon--loupe"
+            style="--x: 45.7%; --y: 78.77%; --w: 10.9%"
+            viewBox="0 0 109 77"
+            aria-hidden="true"
+          >
+            <path
+              d="M33 7h10v1H33zM29 8h18v1H29zM26 9h24v1H26zM24 10h28v1H24zM22 11h32v1H22zM21 12h35v1H21zM97 12h3v1H97zM19 13h38v1H19zM94 13h7v1H94zM18 14h40v1H18zM92 14h10v1H92zM17 15h16v1H17zM43 15h16v1H43zM89 15h13v1H89zM16 16h14v1H16zM47 16h13v1H47zM86 16h16v1H86zM15 17h12v1H15zM49 17h12v1H49zM83 17h18v1H83zM14 18h12v1H14zM51 18h11v1H51zM80 18h19v1H80zM13 19h11v1H13zM52 19h11v1H52zM78 19h19v1H78zM13 20h10v1H13zM53 20h11v1H53zM75 20h19v1H75zM12 21h10v1H12zM54 21h10v1H54zM72 21h19v1H72zM11 22h10v1H11zM55 22h10v1H55zM69 22h19v1H69zM11 23h9v1H11zM56 23h29v1H56zM57 24h26v1H57zM10 24h9v2H10zM58 25h22v1H58zM9 26h9v1H9zM58 26h19v1H58zM59 27h15v1H59zM9 27h8v2H9zM59 28h12v1H59zM60 29h9v1H60zM60 30h8v1H60zM8 29h8v3H8zM8 32h7v1H8zM61 31h8v6H61zM62 37h7v3H62zM7 33h8v11H7zM61 40h8v5H61zM8 44h8v3H8zM60 45h8v3H60zM8 47h9v1H8zM9 48h8v1H9zM59 48h9v1H59zM59 49h8v1H59zM9 49h9v2H9zM58 50h9v1H58zM10 51h9v1H10zM57 51h9v2H57zM10 52h10v1H10zM11 53h9v1H11zM56 53h9v1H56zM12 54h9v1H12zM55 54h10v1H55zM12 55h10v1H12zM54 55h10v1H54zM13 56h11v1H13zM53 56h10v1H53zM14 57h11v1H14zM51 57h12v1H51zM14 58h12v1H14zM50 58h12v1H50zM15 59h13v1H15zM48 59h13v1H48zM16 60h15v1H16zM45 60h15v1H45zM17 61h18v1H17zM41 61h18v1H41zM19 62h39v1H19zM20 63h36v1H20zM21 64h34v1H21zM23 65h30v1H23zM25 66h26v1H25zM28 67h21v1H28zM31 68h15v1H31z"
+            />
+          </svg>
+        </div>
+        <article class="profile-card profile-card--angel">
+          <img src="images/angel-portrait.png" alt="" />
+          <div class="profile-card__text">
+            <h2>Angelica Calvados</h2>
+            <p class="profile-card__handle">@angel_clvds.com</p>
+          </div>
+        </article>
+      </section>
+      <footer>
+        <div class="ticker">
+          <p class="visually-hidden">
+            Шепеленко Дарья · Цветников Николай · Комкова Анна · Б26ДЗ09 ·
           </p>
-          <p>
-            Автор: Имя Фамилия · Кураторы: Имя Фамилия · Автор: Имя Фамилия ·
-            Кураторы: Имя Фамилия · Автор: Имя Фамилия · Кураторы: Имя Фамилия ·
-          </p>
+          <div class="ticker__track" aria-hidden="true">
+            <div class="ticker__group">
+              <span
+                >Шепеленко Дарья · Цветников Николай · Комкова Анна · Б26ДЗ09
+                ·</span
+              ><span
+                >Шепеленко Дарья · Цветников Николай · Комкова Анна · Б26ДЗ09
+                ·</span
+              >
+            </div>
+            <div class="ticker__group">
+              <span
+                >Шепеленко Дарья · Цветников Николай · Комкова Анна · Б26ДЗ09
+                ·</span
+              ><span
+                >Шепеленко Дарья · Цветников Николай · Комкова Анна · Б26ДЗ09
+                ·</span
+              >
+            </div>
+          </div>
         </div>
       </footer>
     </main>
