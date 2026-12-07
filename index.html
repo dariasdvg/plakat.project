@@ -1,491 +1,129 @@
 !doctype html>
 <html lang="ru">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HUMANGO · Найди своего человека</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --black: #090909;
-        --white: #fff;
-        --pink: #f84694;
-        --green: #22e821;
-        --blue: #318ce7;
-        font-family: Arial, sans-serif;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--black);
-        color: var(--white);
-      }
-      figure,
-      h1,
-      p {
-        margin: 0;
-      }
-
-      .poster {
-        container-type: inline-size;
-        width: min(100%, 1920px);
-        margin-inline: auto;
-      }
-
-      .hero {
-        position: relative;
-        display: grid;
-        place-items: center;
-        height: 49cqw;
-        overflow: hidden;
-      }
-
-      .hero {
-        height: auto;
-      }
-      .hero img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      .visually-hidden {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-
-      .portrait {
-        display: grid;
-        place-items: center;
-        position: relative;
-        min-width: 0;
-        overflow: hidden;
-        background-color: var(--paper, var(--black));
-      }
-
-      .portrait img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .ticker {
-        overflow: hidden;
-        color: var(--white);
-        background-color: var(--pink);
-        animation: stripe-palette 16s linear infinite;
-        font-size: clamp(17px, 4.8cqw, 92px);
-        line-height: 1;
-        padding-block: 0.26em;
-      }
-
-      .ticker__track,
-      .ticker__group {
-        display: flex;
-        width: max-content;
-      }
-      .ticker__track {
-        animation: marquee var(--duration, 18s) linear infinite;
-      }
-      .ticker__group {
-        flex: none;
-      }
-      .ticker__item {
-        flex: none;
-        padding-inline-end: 0.55em;
-        white-space: nowrap;
-      }
-      .ticker--reverse .ticker__track {
-        animation-direction: reverse;
-      }
-      .ticker--credits {
-        --duration: 24s;
-        font-size: clamp(15px, 3.8cqw, 74px);
-      }
-
-      @keyframes marquee {
-        to {
-          transform: translateX(-50%);
-        }
-      }
-      @keyframes stripe-palette {
-        0%,
-        19%,
-        100% {
-          background-color: var(--pink);
-        }
-        30%,
-        49% {
-          background-color: #155da8;
-        }
-        60%,
-        79% {
-          background-color: #127514;
-        }
-      }
-
-      .mosaic {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-auto-rows: 23cqw;
-      }
-
-      .search {
-        grid-column: span 2;
-        padding: 1.2cqw;
-        color: var(--pink);
-      }
-
-      .lens {
-        display: block;
-        position: relative;
-        width: 8cqw;
-        aspect-ratio: 1;
-        border: max(2px, 0.75cqw) solid currentColor;
-        border-radius: 50%;
-      }
-
-      .lens::after {
-        content: "";
-        position: absolute;
-        left: 80%;
-        top: 84%;
-        width: 72%;
-        height: max(2px, 0.75cqw);
-        background-color: currentColor;
-        transform: rotate(45deg);
-        transform-origin: left center;
-      }
-
-      .texture {
-        background-color: var(--paper, var(--blue));
-        background-image:
-          radial-gradient(#0007 24%, transparent 25%),
-          radial-gradient(#0005 24%, transparent 25%);
-        background-size: 4px 4px;
-        background-position:
-          0 0,
-          2px 2px;
-        animation: texture-palette 16s linear infinite;
-      }
-
-      .texture:nth-child(2) {
-        animation-delay: -5s;
-      }
-      .texture:last-child {
-        animation-delay: -10s;
-      }
-
-      @keyframes texture-palette {
-        0%,
-        23%,
-        100% {
-          background-color: var(--paper, var(--blue));
-        }
-        40%,
-        55% {
-          background-color: var(--pink);
-        }
-        72%,
-        84% {
-          background-color: var(--green);
-        }
-      }
-
-      .feature {
-        display: grid;
-        grid-template-columns: 26% minmax(0, 1fr);
-        min-height: 104cqw;
-      }
-
-      .dots {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: repeat(12, 1fr);
-      }
-
-      .dot {
-        display: block;
-        width: 100%;
-        aspect-ratio: 1;
-        place-self: center;
-        border-radius: 50%;
-        background: var(--pink);
-        animation: dot-palette 10s linear infinite;
-        animation-delay: var(--phase);
-      }
-
-      .dot.is-empty {
-        visibility: hidden;
-      }
-
-      @keyframes dot-palette {
-        0%,
-        22%,
-        100% {
-          background-color: var(--pink);
-        }
-        35%,
-        46% {
-          background-color: var(--green);
-        }
-        58%,
-        68% {
-          background-color: var(--blue);
-        }
-      }
-
-      .feature .portrait {
-        --paper: var(--blue);
-      }
-
-      .profiles {
-        display: grid;
-      }
-      .profiles__row {
-        display: grid;
-        grid-template-columns: 26% minmax(0, 1fr);
-      }
-      .profiles__row:last-child {
-        grid-template-columns: minmax(0, 1fr) 37%;
-      }
-      .profile {
-        display: flex;
-        min-width: 0;
-        flex-direction: column;
-        background: white;
-        color: #101010;
-      }
-      .profile .portrait {
-        flex: 1;
-        min-height: 16cqw;
-      }
-
-      .profile figcaption {
-        padding: 0.34em 0.55em;
-        font:
-          700 clamp(12px, 3cqw, 58px)/1.1 Arial,
-          sans-serif;
-      }
-
-      .arrows,
-      .symbols {
-        display: block;
-        align-self: stretch;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-        object-fit: cover;
-      }
-
-      @media (max-width: 760px) {
-        .mosaic {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          grid-auto-rows: 46.5cqw;
-        }
-        .search {
-          display: grid;
-          align-items: center;
-          padding-inline: 5cqw;
-          grid-row: span 1;
-        }
-        .lens {
-          width: 13cqw;
-        }
-
-        .mosaic {
-          grid-template-rows: 19cqw repeat(3, 46.5cqw);
-        }
-        .feature {
-          grid-template-columns: 27% minmax(0, 1fr);
-          min-height: 108cqw;
-        }
-        .profiles__row {
-          grid-template-columns: 35% minmax(0, 1fr);
-        }
-        .profiles__row:last-child {
-          grid-template-columns: minmax(0, 1fr) 42%;
-        }
-        .profile .portrait {
-          min-height: 24cqw;
-        }
-        .arrows,
-        .symbols {
-          object-fit: contain;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .ticker,
-        .ticker__track,
-        .dot,
-        .texture {
-          animation: none;
-        }
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HUMANCO · Найди своего человека</title>
+    <link rel="stylesheet" href="stylesheets/style.css" />
   </head>
   <body>
     <main class="poster">
       <header class="hero">
-        <h1 class="visually-hidden">HUMANGO</h1>
         <img
           src="assets/hero.jpg"
-          alt="Надпись HUMANGO и девушка, сидящая на полу"
+          alt="HUMANCO · Найди своего человека"
           width="1920"
           height="950"
         />
       </header>
 
-      <div class="ticker" data-ticker="найди своего человека"></div>
+      <!-- Две одинаковые группы текста нужны для бесшовного повтора. -->
+      <div class="marquee" aria-label="найди своего человека">
+        <div class="marquee_track" aria-hidden="true">
+          <p>
+            найди своего человека · найди своего человека · найди своего
+            человека ·
+          </p>
+          <p>
+            найди своего человека · найди своего человека · найди своего
+            человека ·
+          </p>
+        </div>
+      </div>
 
-      <section class="mosaic" aria-label="Коллаж">
+      <section class="mosaic" aria-label="Фотосетка">
         <div class="search" aria-hidden="true"><span class="lens"></span></div>
         <div class="texture" aria-hidden="true"></div>
-        <div class="portrait" style="--paper: var(--pink)">
+        <div class="tile">
           <img
             src="assets/mosaic-top.jpg"
-            alt="Девушка с чёрными волосами и чёлкой"
+            alt="Девушка с чёлкой на розовом фоне"
           />
         </div>
         <div class="texture" aria-hidden="true"></div>
-        <div class="portrait" style="--paper: var(--green)">
+        <div class="tile">
           <img
             src="assets/mosaic-left.jpg"
             alt="Улыбающаяся девушка на зелёном фоне"
           />
         </div>
-        <div class="portrait" style="--paper: var(--pink)">
+        <div class="tile">
           <img src="assets/mosaic-right.jpg" alt="Портрет на розовом фоне" />
         </div>
-        <div
-          class="texture"
-          style="--paper: var(--green)"
-          aria-hidden="true"
-        ></div>
+        <div class="texture texture_green" aria-hidden="true"></div>
       </section>
 
-      <div
-        class="ticker ticker--reverse"
-        data-ticker="найди своего человека"
-      ></div>
+      <div class="marquee marquee_reverse" aria-label="найди своего человека">
+        <div class="marquee_track" aria-hidden="true">
+          <p>
+            найди своего человека · найди своего человека · найди своего
+            человека ·
+          </p>
+          <p>
+            найди своего человека · найди своего человека · найди своего
+            человека ·
+          </p>
+        </div>
+      </div>
 
-      <section class="feature" aria-label="Центральная часть плаката">
-        <div class="dots" aria-hidden="true"></div>
-        <div class="portrait">
+      <section class="feature" aria-label="Центральный коллаж">
+        <!-- Каждая строка ниже соответствует одному ряду из трёх клеток. -->
+        <div class="dots" aria-hidden="true">
+          <span></span> <span class="empty"></span> <span></span> <span></span>
+          <span></span> <span></span> <span class="empty"></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span>
+          <span class="empty"></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span>
+          <span class="empty"></span> <span></span> <span></span> <span></span>
+          <span></span> <span class="empty"></span> <span></span>
+          <span class="empty"></span> <span></span> <span></span>
+          <span class="empty"></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span>
+        </div>
+        <div class="feature_photo">
           <img
             src="assets/feature.jpg"
-            alt="Коллаж из разноцветных фрагментов одного портрета"
+            alt="Коллаж из разноцветных фрагментов портрета"
           />
         </div>
       </section>
 
       <section class="profiles" aria-label="Профили">
-        <div class="profiles__row">
+        <div class="profile_row">
           <figure class="profile">
-            <div class="portrait" style="--paper: var(--green)">
-              <img src="assets/lina.jpg" alt="Лина Остин" />
-            </div>
+            <img src="assets/lina.jpg" alt="" />
             <figcaption>Lina Ostin</figcaption>
           </figure>
-          <img class="arrows" src="assets/arrows.jpg" alt="" />
+          <div class="decoration">
+            <img src="assets/arrows.jpg" alt="" />
+          </div>
         </div>
-        <div class="profiles__row">
-          <img class="symbols" src="assets/symbols.jpg" alt="" />
+        <div class="profile_row profile_row_last">
+          <div class="decoration">
+            <img src="assets/symbols.jpg" alt="" />
+          </div>
           <figure class="profile">
-            <div class="portrait" style="--paper: var(--blue)">
-              <img src="assets/angelica.jpg" alt="Анжелика Кальвадос" />
-            </div>
+            <img src="assets/angelica.jpg" alt="" />
             <figcaption>Angelica Calvados</figcaption>
           </figure>
         </div>
       </section>
 
       <footer
-        class="ticker ticker--credits"
-        data-ticker="· Б26ДЗ09 · Шепеленко Дарья · Цветников Николай · Комкова Анна"
-      ></footer>
+        class="marquee marquee_credits"
+        aria-label="Автор: Имя Фамилия · Кураторы: Имя Фамилия"
+      >
+        <div class="marquee_track" aria-hidden="true">
+          <p>
+            Автор: Имя Фамилия · Кураторы: Имя Фамилия · Автор: Имя Фамилия ·
+            Кураторы: Имя Фамилия · Автор: Имя Фамилия · Кураторы: Имя Фамилия ·
+          </p>
+          <p>
+            Автор: Имя Фамилия · Кураторы: Имя Фамилия · Автор: Имя Фамилия ·
+            Кураторы: Имя Фамилия · Автор: Имя Фамилия · Кураторы: Имя Фамилия ·
+          </p>
+        </div>
+      </footer>
     </main>
-
-    <script>
-      const createTickerGroup = (text, count) => {
-        const group = document.createElement("div");
-        group.className = "ticker__group";
-
-        for (let index = 0; index < count; index += 1) {
-          const item = document.createElement("span");
-          item.className = "ticker__item";
-          item.textContent = text;
-          group.append(item);
-        }
-        return group;
-      };
-
-      const tickers = document.querySelectorAll("[data-ticker]");
-      for (const ticker of tickers) {
-        const track = document.createElement("div");
-        track.className = "ticker__track";
-        track.setAttribute("aria-hidden", "true");
-        ticker.setAttribute("role", "region");
-        ticker.setAttribute("aria-label", ticker.dataset.ticker);
-        ticker.append(track);
-      }
-
-      // Две одинаковые группы. Когда первая выходит из кадра, её место
-      // уже занимает вторая, и повтор анимации выглядит бесшовным.
-      function fitTicker(ticker) {
-        const track = ticker.firstElementChild;
-        const phrase = ticker.dataset.ticker;
-        const sample = createTickerGroup(phrase, 1);
-        track.replaceChildren(sample);
-        const unitWidth = sample.offsetWidth;
-        const repetitions =
-          Math.ceil(ticker.clientWidth / Math.max(unitWidth - 1, 1)) + 1;
-        const group = createTickerGroup(phrase, repetitions);
-        track.replaceChildren(group, group.cloneNode(true));
-      }
-
-      const resize = new ResizeObserver((entries) => {
-        for (const { target } of entries) fitTicker(target);
-      });
-      tickers.forEach((ticker) => resize.observe(ticker));
-
-      const dotPattern = [
-        "101",
-        "111",
-        "011",
-        "111",
-        "011",
-        "111",
-        "110",
-        "111",
-        "101",
-        "011",
-        "011",
-        "111",
-      ];
-      const dots = document.querySelector(".dots");
-      for (const [index, cell] of Array.from(dotPattern.join("")).entries()) {
-        const dot = document.createElement("span");
-        dot.className = cell === "1" ? "dot" : "dot is-empty";
-        dot.style.setProperty(
-          "--phase",
-          "-" + ((index * 0.41) % 10).toFixed(2) + "s",
-        );
-        dots.append(dot);
-      }
-    </script>
   </body>
 </html>
