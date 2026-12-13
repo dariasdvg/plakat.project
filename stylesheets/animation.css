@@ -1,151 +1,83 @@
 /* Три группы SVG меняют заливку с разным сдвигом по времени. */
-.pixel {
-  animation: pixel-colors 3s steps(1, end) infinite;
-}
-.pixel--pink {
-  animation-delay: -1s;
-}
-.pixel--blue {
-  animation-delay: -2s;
-}
+.pixel { animation: pixel-colors 3s linear infinite; }
+.pixel--pink { animation-delay: -1s; }
+.pixel--blue { animation-delay: -2s; }
 
 @keyframes pixel-colors {
-  0%,
-  100% {
-    fill: var(--green);
-  }
-  33.333% {
-    fill: var(--pink);
-  }
-  66.667% {
-    fill: var(--blue);
-  }
+  0%, 100% { fill: var(--green); }
+  33.333% { fill: var(--pink); }
+  66.667% { fill: var(--blue); }
 }
 
 /* Половина длины дорожки равна одной полной группе. */
-.ticker__track {
-  animation: loop-left 18s linear infinite;
-}
-.arrows__track {
-  animation: loop-left 9s linear infinite;
-}
-.arrows__line--right .arrows__track {
-  animation-direction: reverse;
-}
+.ticker__track { animation: loop-left 25s linear infinite; }
+.ticker--footer .ticker__track { animation-duration: 23.5s; }
+.arrows__track { animation: loop-left 9s linear infinite; }
+.arrows__line--right .arrows__track { animation-direction: reverse; }
+
+.ticker:is(:hover, :focus-within) .ticker__track,
+.arrows__line:hover .arrows__track { animation-play-state: paused; }
 
 @keyframes loop-left {
-  to {
-    transform: translateX(-50%);
-  }
+  to { transform: translateX(-50%); }
 }
 
-/* Четыре отрезка вокруг чёрного фрейма. */
+/* Две оси движутся независимо и меняют направление у края. */
 .loupe {
-  animation: search-perimeter 8s linear infinite;
+  animation: bounce-x 5.2s linear infinite alternate,
+             bounce-y 3.4s linear infinite alternate;
 }
 
-@keyframes search-perimeter {
-  0%,
-  100% {
-    top: 0;
-    left: 0;
-    transform: translate(0, 0);
-  }
-  25% {
-    top: 0;
-    left: 100%;
-    transform: translate(-100%, 0);
-  }
-  50% {
-    top: 100%;
-    left: 100%;
-    transform: translate(-100%, -100%);
-  }
-  75% {
-    top: 100%;
-    left: 0;
-    transform: translate(0, -100%);
-  }
+@keyframes bounce-x {
+  from { left: 0; }
+  to { left: calc(100% - 21.51cqw); }
 }
+
+@keyframes bounce-y {
+  from { top: 0; }
+  to { top: calc(100% - 21.51cqw); }
+}
+
+.hero-portrait { animation: sprite-frames 1.5s steps(1, end) infinite; }
 
 /* На телефоне details переключается касанием. */
-.tile__noise {
-  transition: opacity 0.35s ease;
-}
+.tile__noise { transition: opacity .35s ease; }
 .tile[open] .tile__noise,
-.tile summary:focus-visible .tile__noise {
-  opacity: 0;
-}
+.tile summary:focus-visible .tile__noise { opacity: 0; }
 @media (hover: hover) {
-  .tile summary:hover .tile__noise {
-    opacity: 0;
-  }
+  .tile summary:hover .tile__noise { opacity: 0; }
 }
 
-/* Плавный цикл. Наведение приостанавливает текущий цвет. */
-.circle {
-  animation: circle-colors 2.4s linear infinite;
-}
-.circle:nth-child(5n) {
-  animation-delay: -0.8s;
-}
-.circle:nth-child(7n) {
-  animation-delay: -1.6s;
-}
-.circle:hover {
-  animation-play-state: paused;
-}
+/* Цвет меняется непрерывно, а при наведении круг скрывается. */
+.circle { animation: circle-colors 2.4s linear infinite; transition: opacity .16s ease; }
+.circle:nth-child(5n) { animation-delay: -.8s; }
+.circle:nth-child(7n) { animation-delay: -1.6s; }
+.circle:hover { opacity: 0; }
 
 @keyframes circle-colors {
-  0%,
-  100% {
-    background-color: var(--pink);
-  }
-  33.333% {
-    background-color: var(--blue);
-  }
-  66.667% {
-    background-color: var(--green);
-  }
+  0%, 100% { background-color: var(--pink); }
+  33.333% { background-color: var(--blue); }
+  66.667% { background-color: var(--green); }
 }
 
-/* Три кадра портрета в одной PNG-полосе. */
+/* Три авторских кадра портрета в одной PNG-полосе. */
 .portrait__sprite {
   background: url("../images/portrait-sprite.png") 0 0 / 300% 100% no-repeat;
   animation: sprite-frames 1.5s steps(1, end) infinite;
 }
 
 @keyframes sprite-frames {
-  0% {
-    background-position: 0% 0;
-  }
-  33.333% {
-    background-position: 50% 0;
-  }
-  66.667%,
-  100% {
-    background-position: 100% 0;
-  }
+  0% { background-position: 0% 0; }
+  33.333% { background-position: 50% 0; }
+  66.667%, 100% { background-position: 100% 0; }
 }
 
-.icon {
-  transition: fill 0.18s ease;
-}
-.icon:hover,
-.icon:active {
-  fill: var(--ink);
-}
+.icon { transition: fill .18s ease; }
+.icon:hover, .icon:active { fill: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker__track,
-  .loupe,
-  .circle,
-  .portrait__sprite,
-  .arrows__track {
+  .ticker__track, .loupe, .circle, .hero-portrait, .portrait__sprite, .arrows__track {
     animation: none;
   }
-  .tile__noise,
-  .icon {
-    transition: none;
-  }
+  .tile__noise, .icon, .circle { transition: none; }
 }
