@@ -10,11 +10,16 @@
     <main>
       <section class="hero" aria-label="HUMAN GO">
         <h1 class="visually-hidden">HUMAN GO</h1>
-        <img src="images/hero-logo.svg" width="1280" height="678" alt="" />
+        <picture>
+          <source
+            media="(max-width: 640px)"
+            srcset="images/hero-logo-mobile.svg"
+          />
+          <img src="images/hero-logo.svg" alt="" />
+        </picture>
         <svg
-          class="pixel-art"
+          class="pixel-art pixel-art--desktop"
           viewBox="0 0 1280 678"
-          preserveAspectRatio="none"
           aria-hidden="true"
         >
           <path
@@ -30,24 +35,59 @@
             d="M1228 531h27v1H1228zM1136 531h27v38H1136zM1227 532h28v37H1227zM1162 569h65v1H1162zM1162 570h66v32H1162z"
           />
         </svg>
+        <svg
+          class="pixel-art pixel-art--mobile"
+          viewBox="0 0 1920 2335"
+          aria-hidden="true"
+        >
+          <g class="pixel-art__origin">
+            <g class="pixel pixel--green">
+              <path d="M0 388.263H41.8652V331.622H0V388.263Z" />
+              <path d="M0 489.242H41.8652V432.601H0V489.242Z" />
+              <path d="M140.385 388.263H184.713V331.622H140.385V388.263Z" />
+              <path d="M140.385 489.242H184.713V432.601H140.385V489.242Z" />
+              <path d="M1552.6 598.872H1595.7V641.353H1552.6V598.872Z" />
+              <path d="M1495.96 555.774H1552.6V598.871H1495.96V555.774Z" />
+              <path d="M41.8692 388.274h98.5064v44.3279h-98.5064Z" />
+            </g>
+            <g class="pixel pixel--pink">
+              <path d="M1805.11 49.2943H1846.98V105.935H1805.11V49.2943Z" />
+              <path d="M1667.22 49.2943H1709.08V105.935H1667.22V49.2943Z" />
+              <path d="M1707.38 6.86646e-05h98.1788v49.0894h-98.1788Z" />
+              <path d="M1552.46 50.7455H1595.68V107.505H1552.46V50.7455Z" />
+              <path d="M1415.91 50.9435H1458.99V107.585H1415.91V50.9435Z" />
+              <path
+                d="M1458.89 1.64931H1552.46V50.5754L1458.89 50.7387L1458.89 1.64931Z"
+              />
+            </g>
+            <g class="pixel pixel--blue">
+              <path d="M1805.11 2242.22H1846.98V2185.58H1805.11V2242.22Z" />
+              <path d="M1667.22 2242.22H1709.08V2185.58H1667.22V2242.22Z" />
+              <path d="M1707.38 2242.54h98.1788v49.0894h-98.1788Z" />
+            </g>
+          </g>
+        </svg>
         <span class="hero-portrait" aria-hidden="true"></span>
       </section>
       <div class="ticker" tabindex="0">
         <p class="visually-hidden">найди своего человека</p>
         <div class="ticker__track" aria-hidden="true">
           <div class="ticker__group">
-            <span>найди своего человека</span><span>найди своего человека</span
-            ><span>найди своего человека</span>
+            <span>найди своего человека ·</span
+            ><span>найди своего человека ·</span
+            ><span>найди своего человека ·</span>
           </div>
           <div class="ticker__group">
-            <span>найди своего человека</span><span>найди своего человека</span
-            ><span>найди своего человека</span>
+            <span>найди своего человека ·</span
+            ><span>найди своего человека ·</span
+            ><span>найди своего человека ·</span>
           </div>
         </div>
       </div>
       <section class="photo-grid" aria-label="Поиск человека">
         <div class="search-panel" aria-hidden="true">
-          <img class="loupe" src="images/loupe.svg" alt="" />
+          <img class="loupe loupe--pink" src="images/loupe.svg" alt="" />
+          <img class="loupe loupe--blue" src="images/loupe-blue.svg" alt="" />
         </div>
         <details class="tile">
           <summary aria-label="Открыть или закрыть портрет 1">
@@ -90,43 +130,44 @@
         <p class="visually-hidden">найди своего человека</p>
         <div class="ticker__track" aria-hidden="true">
           <div class="ticker__group">
-            <span>найди своего человека</span><span>найди своего человека</span
-            ><span>найди своего человека</span>
+            <span>найди своего человека ·</span
+            ><span>найди своего человека ·</span
+            ><span>найди своего человека ·</span>
           </div>
           <div class="ticker__group">
-            <span>найди своего человека</span><span>найди своего человека</span
-            ><span>найди своего человека</span>
+            <span>найди своего человека ·</span
+            ><span>найди своего человека ·</span
+            ><span>найди своего человека ·</span>
           </div>
         </div>
       </div>
       <section class="portrait-row" aria-label="Портрет и характеристики">
         <div class="circles" aria-hidden="true">
-          <span class="circle"></span> <span></span>
+          <span class="circle"></span>
+          <span class="circle circle--empty"></span>
           <span class="circle"></span> <span class="circle"></span>
           <span class="circle"></span> <span class="circle"></span>
-          <span></span> <span class="circle"></span>
+          <span class="circle circle--empty"></span>
           <span class="circle"></span> <span class="circle"></span>
           <span class="circle"></span> <span class="circle"></span>
           <span class="circle"></span> <span class="circle"></span>
           <span class="circle"></span> <span class="circle"></span>
           <span class="circle"></span> <span class="circle"></span>
           <span class="circle"></span> <span class="circle"></span>
-          <span></span> <span class="circle"></span>
-          <span class="circle"></span> <span class="circle"></span>
-          <span class="circle"></span> <span></span>
-          <span class="circle"></span> <span class="circle"></span>
-          <span class="circle"></span> <span class="circle"></span>
-          <span></span> <span class="circle"></span>
+          <span class="circle"></span>
+          <span class="circle circle--empty"></span>
           <span class="circle"></span> <span class="circle"></span>
           <span class="circle"></span> <span class="circle"></span>
+          <span class="circle circle--empty"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle circle--empty"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span> <span class="circle"></span>
+          <span class="circle"></span>
         </div>
         <figure class="portrait">
-          <img
-            src="images/portrait.png"
-            width="705"
-            height="1000"
-            alt="Коллаж из портрета человека"
-          />
+          <img src="images/portrait.png" alt="Коллаж из портрета девушки" />
           <span class="portrait__sprite" aria-hidden="true"></span>
           <span class="portrait__label portrait__label--feeds"
             >вкусно кормит</span
@@ -134,12 +175,19 @@
           <span class="portrait__label portrait__label--walks"
             >любит гулять</span
           >
-          <span class="portrait__label portrait__label--free">свободен</span>
+          <span class="portrait__label portrait__label--free">свободна</span>
         </figure>
       </section>
       <section class="profile-row profile-row--arrows" aria-label="Лина Остин">
         <article class="profile-card profile-card--lina">
-          <img src="images/lina-portrait.png" alt="" />
+          <div class="profile-card__portrait">
+            <img src="images/lina-portrait.png" alt="" />
+            <img
+              class="profile-card__pixel"
+              src="images/lina-pixel.webp"
+              alt=""
+            />
+          </div>
           <div class="profile-card__text">
             <h2>Lina Ostin</h2>
             <p class="profile-card__handle">@lina_os.com</p>
@@ -199,13 +247,12 @@
         <div class="icons" aria-hidden="true">
           <svg
             class="icon icon--loupe"
-            style="--x: 51.3%; --y: 2%; --w: 8.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-26 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -213,13 +260,12 @@
           </svg>
           <svg
             class="icon icon--loupe"
-            style="--x: 4.45%; --y: 4.34%; --w: 8.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(53 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -227,39 +273,36 @@
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 29.5%; --y: 5.02%; --w: 7.4%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(11 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 75.3%; --y: 5.25%; --w: 7.6%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(112 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--loupe"
-            style="--x: 90%; --y: 5.94%; --w: 8.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-68 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -267,91 +310,84 @@
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 16.1%; --y: 13.93%; --w: 7.5%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(27 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 62.1%; --y: 14.38%; --w: 8.2%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(89 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 39.4%; --y: 21.92%; --w: 7.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(151 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 84.5%; --y: 28.31%; --w: 7.1%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-32 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 50.5%; --y: 29%; --w: 7.8%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(62 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 6.2%; --y: 33.79%; --w: 7.9%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-112 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--loupe"
-            style="--x: 25.65%; --y: 35.16%; --w: 8.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(19 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -359,13 +395,12 @@
           </svg>
           <svg
             class="icon icon--loupe"
-            style="--x: 67.7%; --y: 36.76%; --w: 7.6%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(133 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -373,39 +408,36 @@
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 39.3%; --y: 49.32%; --w: 7.4%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-74 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 77.9%; --y: 50.91%; --w: 7.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(76 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--loupe"
-            style="--x: 17.4%; --y: 54.34%; --w: 8.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-23 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -413,26 +445,24 @@
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 56.8%; --y: 55.02%; --w: 7.4%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(109 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--loupe"
-            style="--x: 90.8%; --y: 58.68%; --w: 7.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(39 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -440,78 +470,72 @@
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 4.1%; --y: 64.84%; --w: 7.8%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-41 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 30.55%; --y: 72.6%; --w: 8.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(68 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 59.3%; --y: 76.48%; --w: 8%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(12 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--cursor"
-            style="--x: 74.1%; --y: 77.63%; --w: 7.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-132 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M10 5 54 34l-19 4 9 15-10 6-9-15-13 12Zm5 10 2 30 9-9 10 16 2-1-10-16 13-3Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--finger"
-            style="--x: 15.9%; --y: 78.31%; --w: 8%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(46 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M22 5h10v20h4v-4h10v6h6v6h6v15h-5v7h-5v5H27v-5h-6v-8h-5v-6h-5V28h10ZM26 9v32h-4v-9h-7v7h5v6h5v8h6v3h13v-5h5v-7h5v-7h-6v-6h-6v-6h-2v12h-4v-8h-4v8h-4V9Z"
               />
             </g>
           </svg>
           <svg
             class="icon icon--loupe"
-            style="--x: 46.8%; --y: 78.14%; --w: 8.7%"
             viewBox="-10 -10 84 84"
             aria-hidden="true"
           >
-            <g transform="rotate(-85 32 32)">
+            <g>
               <path
-                fill-rule="evenodd"
+                class="icon__outline"
                 d="M27 5a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm0 5a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z"
               />
               <path d="m41 43 3.6-3.6 15.2 15.2a2.55 2.55 0 0 1-3.6 3.6Z" />
@@ -519,7 +543,14 @@
           </svg>
         </div>
         <article class="profile-card profile-card--angel">
-          <img src="images/angel-portrait.png" alt="" />
+          <div class="profile-card__portrait">
+            <img src="images/angel-portrait.png" alt="" />
+            <img
+              class="profile-card__pixel"
+              src="images/angel-pixel.webp"
+              alt=""
+            />
+          </div>
           <div class="profile-card__text">
             <h2>Angelica Calvados</h2>
             <p class="profile-card__handle">@angel_clvds.com</p>

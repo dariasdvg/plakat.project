@@ -24,10 +24,10 @@
 
 /* Половина длины дорожки равна одной полной группе. */
 .ticker__track {
-  animation: loop-left 25s linear infinite;
+  animation: loop-left 24s linear infinite;
 }
 .ticker--footer .ticker__track {
-  animation-duration: 23.5s;
+  animation-duration: 22.5s;
 }
 .arrows__track {
   animation: loop-left 9s linear infinite;
@@ -47,19 +47,34 @@
   }
 }
 
-/* Две оси движутся независимо и меняют направление у края. */
+/* Лупы отскакивают от краёв и встречаются у центра. */
 .loupe {
   animation:
-    bounce-x 5.2s linear infinite alternate,
+    var(--loupe-bounce-x) 2.7s linear infinite alternate,
     bounce-y 3.4s linear infinite alternate;
 }
+.loupe--pink {
+  --loupe-bounce-x: bounce-from-left;
+}
+.loupe--blue {
+  --loupe-bounce-x: bounce-from-right;
+}
 
-@keyframes bounce-x {
+@keyframes bounce-from-left {
   from {
     left: 0;
   }
   to {
-    left: calc(100% - 21.51cqw);
+    left: calc(50% - var(--loupe-size));
+  }
+}
+
+@keyframes bounce-from-right {
+  from {
+    right: 0;
+  }
+  to {
+    right: calc(50% - var(--loupe-size));
   }
 }
 
@@ -68,17 +83,33 @@
     top: 0;
   }
   to {
-    top: calc(100% - 21.51cqw);
+    top: calc(100% - var(--loupe-travel-y));
   }
 }
 
 .hero-portrait {
-  animation: sprite-frames 1.5s steps(1, end) infinite;
+  animation: hero-portrait-frames 2s steps(1, end) infinite;
+}
+
+@keyframes hero-portrait-frames {
+  0% {
+    background-position: 0 0;
+  }
+  25% {
+    background-position: 33.333% 0;
+  }
+  50% {
+    background-position: 66.667% 0;
+  }
+  75%,
+  100% {
+    background-position: 100% 0;
+  }
 }
 
 /* На телефоне details переключается касанием. */
 .tile__noise {
-  transition: opacity 0.35s ease;
+  transition: opacity 80ms ease-out;
 }
 .tile[open] .tile__noise,
 .tile summary:focus-visible .tile__noise {
@@ -90,10 +121,10 @@
   }
 }
 
-/* Цвет меняется непрерывно, а при наведении круг скрывается. */
+/* При наведении видимые круги исчезают, а пустые клетки заполняются. */
 .circle {
   animation: circle-colors 2.4s linear infinite;
-  transition: opacity 0.16s ease;
+  transition: opacity 60ms ease-out;
 }
 .circle:nth-child(5n) {
   animation-delay: -0.8s;
@@ -101,8 +132,16 @@
 .circle:nth-child(7n) {
   animation-delay: -1.6s;
 }
-.circle:hover {
+.circle--empty {
   opacity: 0;
+}
+@media (hover: hover) {
+  .circle:hover {
+    opacity: 0;
+  }
+  .circle--empty:hover {
+    opacity: 1;
+  }
 }
 
 @keyframes circle-colors {
@@ -145,13 +184,47 @@
   fill: var(--ink);
 }
 
+/* Двигается рисунок внутри иконки. */
+.icon > g {
+  animation: icon-drift 3.3s ease-in-out infinite;
+}
+.icon:nth-child(2n) > g {
+  animation-duration: 4.1s;
+  animation-delay: -2.1s;
+}
+.icon:nth-child(3n) > g {
+  animation-direction: reverse;
+  animation-delay: -1.2s;
+}
+.icon:nth-child(5n) > g {
+  animation-duration: 4.8s;
+  animation-delay: -3.8s;
+}
+
+@keyframes icon-drift {
+  0%,
+  100% {
+    transform: translate(-10%, 6%) rotate(var(--angle));
+  }
+  25% {
+    transform: translate(5%, -11%) rotate(calc(var(--angle) + 9deg));
+  }
+  50% {
+    transform: translate(12%, 4%) rotate(var(--angle));
+  }
+  75% {
+    transform: translate(-4%, 12%) rotate(calc(var(--angle) - 9deg));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ticker__track,
   .loupe,
   .circle,
   .hero-portrait,
   .portrait__sprite,
-  .arrows__track {
+  .arrows__track,
+  .icon > g {
     animation: none;
   }
   .tile__noise,
